@@ -249,11 +249,15 @@ export async function readRegistrations(
           }
         }
 
-        // Exclude fallback donation & scorecard-system records
+        // Exclude fallback donation, scorecard-system & cash-prize-claims records
         const list = data
           .filter((row: unknown) => {
             const slug = (row as Record<string, unknown>).event_slug;
-            return slug !== "donation" && slug !== "scorecard-system";
+            return (
+              slug !== "donation" &&
+              slug !== "scorecard-system" &&
+              slug !== "cash-prize-claims"
+            );
           })
           .map((row) => {
             const r = row as Record<string, unknown>;
@@ -277,7 +281,12 @@ export async function readRegistrations(
   }
 
   const local = await readLocalRegistrations();
-  return local.filter((r) => r.eventSlug !== "donation" && r.eventSlug !== "scorecard-system");
+  return local.filter(
+    (r) =>
+      r.eventSlug !== "donation" &&
+      r.eventSlug !== "scorecard-system" &&
+      r.eventSlug !== "cash-prize-claims"
+  );
 }
 
 function stringToNumericId(str: string): number {

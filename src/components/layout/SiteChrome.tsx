@@ -10,7 +10,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const isStandaloneApp =
     pathname?.startsWith("/admin") ||
     pathname?.startsWith("/chair-scoring") ||
-    pathname?.startsWith("/day2-checkin-cnlu");
+    pathname?.startsWith("/day2-checkin-cnlu") ||
+    pathname?.startsWith("/cash-prize-claim-athena26");
 
   if (isStandaloneApp) {
     return (

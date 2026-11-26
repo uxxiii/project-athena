@@ -41,6 +41,7 @@ import {
   isSpecialEarlyBirdRegistration,
 } from "@/lib/diwali";
 import { AdminScorecardHub } from "@/components/admin/AdminScorecardHub";
+import { AdminCashPrizeHub } from "@/components/admin/AdminCashPrizeHub";
 
 const ADMIN_PASSWORD = "athena-portal";
 
@@ -49,6 +50,7 @@ type AdminSection =
   | "attendance"
   | "scoring"
   | "passcodes"
+  | "cash-prizes"
   | "registry"
   | "donations";
 
@@ -269,6 +271,7 @@ export default function AdminPage() {
     { id: "attendance", label: "Gate Attendance", icon: UserCheck, badge: "Live" },
     { id: "scoring", label: "Live Chair Scoring", icon: FileSpreadsheet, badge: "Sync" },
     { id: "passcodes", label: "Chair Passcodes", icon: KeyRound },
+    { id: "cash-prizes", label: "Cash Prize Claims", icon: Trophy, badge: "UPI" },
     {
       id: "registry",
       label: "Delegate Registry",
@@ -947,6 +950,13 @@ export default function AdminPage() {
                 </div>
               )}
             </div>
+          )}
+
+          {/* ================================================================
+              VIEW 5B: CASH PRIZE CLAIMS (Winner UPI Payouts)
+             ================================================================ */}
+          {activeSection === "cash-prizes" && (
+            <AdminCashPrizeHub adminPassword={ADMIN_PASSWORD} />
           )}
 
           {/* ================================================================
