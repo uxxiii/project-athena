@@ -4,6 +4,56 @@ import { isRegistrationLaunched } from "@/lib/pricing";
 
 export const events: SummitEvent[] = [
   {
+    slug: "athena-wsdc",
+    title: "Athena WSDC 2027",
+    subtitle: "Think you can hold the floor? Prove it in January.",
+    date: "January 2027",
+    location: "Online (Virtual Championship)",
+    description:
+      "Athena WSDC is a World Schools format championship held completely online. Think you can hold the floor? Prove it in January — registrations open soon.",
+    longDescription:
+      "Athena WSDC 2027 brings the rigor and excitement of the World Schools Debating Championship (WSDC) format to an accessible, high-stakes online championship. Compete across prepared and impromptu motions with sharp Points of Information, structured team strategy, and experienced adjudication — all from wherever you are. Registrations open soon.",
+    committees: [],
+    features: [
+      "Official World Schools Debating Championship (WSDC) Format",
+      "100% Online Virtual Championship — Compete From Anywhere",
+      "Prepared & Impromptu Motions With Structured Adjudication",
+      "Comprehensive Speaker Feedback, Tabulation & Awards",
+      "Registrations Opening Soon — January 2027",
+    ],
+    team: [
+      {
+        id: "wsdc-team-1",
+        name: "Devpreeti Mukherji",
+        role: "Founder",
+        image: "/devpreeti.jpeg",
+        department: "Secretariat",
+      },
+      {
+        id: "wsdc-team-2",
+        name: "Aparna Sharma",
+        role: "President",
+        image: "/aparna-sharma.jpeg",
+        department: "Secretariat",
+      },
+      {
+        id: "wsdc-team-3",
+        name: "Saanwi Gupta",
+        role: "Secretary General",
+        image: "/Saanwi.jpeg",
+        department: "Secretariat",
+      },
+      {
+        id: "wsdc-team-4",
+        name: "Anushka Raj",
+        role: "Director General",
+        image: "/Anushka Raj.jpeg",
+        department: "Secretariat",
+      },
+    ],
+    registrationOpen: false,
+  },
+  {
     slug: "athena-summit",
     title: "Athena Summit",
     subtitle: "Where Diplomacy Meets Excellence",

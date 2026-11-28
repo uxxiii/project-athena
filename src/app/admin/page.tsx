@@ -30,6 +30,10 @@ import {
   X,
   Trophy,
   Globe,
+  ChevronsUpDown,
+  Check,
+  Sparkles,
+  Calendar,
 } from "lucide-react";
 import type { Registration, AvailabilitySnapshot } from "@/lib/types";
 import { committees, getCommitteeById } from "@/data/committees";
@@ -54,6 +58,38 @@ type AdminSection =
   | "registry"
   | "donations";
 
+type AdminEventId = "athena-wsdc" | "athena-summit" | "mun-picnic";
+
+const ADMIN_EVENTS: Array<{
+  id: AdminEventId;
+  name: string;
+  shortLabel: string;
+  meta: string;
+  tag: string;
+}> = [
+  {
+    id: "athena-wsdc",
+    name: "Athena WSDC 2027",
+    shortLabel: "Athena WSDC 2027",
+    meta: "Online • Jan 2027",
+    tag: "Upcoming",
+  },
+  {
+    id: "athena-summit",
+    name: "Athena Summit 2026",
+    shortLabel: "Athena Summit",
+    meta: "Patna • Nov 2026",
+    tag: "Summit",
+  },
+  {
+    id: "mun-picnic",
+    name: "Athena MUN Picnic",
+    shortLabel: "MUN Picnic",
+    meta: "Energy Park • Oct 2026",
+    tag: "Archive",
+  },
+];
+
 type Donation = {
   id: string;
   donorName: string;
@@ -76,9 +112,10 @@ export default function AdminPage() {
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
   const [activeSection, setActiveSection] = useState<AdminSection>("overview");
+  const [selectedEvent, setSelectedEvent] = useState<AdminEventId>("athena-summit");
+  const [eventSwitcherOpen, setEventSwitcherOpen] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
-  const [recentFilter, setRecentFilter] = useState<"all" | "athena-summit" | "mun-picnic">("all");
   const [recentSearch, setRecentSearch] = useState("");
 
   const fetchData = useCallback(async () => {
@@ -128,34 +165,77 @@ export default function AdminPage() {
     }
   };
 
-  // Stats Calculations
+  const activeEventMeta =
+    ADMIN_EVENTS.find((e) => e.id === selectedEvent) || ADMIN_EVENTS[1];
+
+  const handleSelectEvent = (eventId: AdminEventId) => {
+    setSelectedEvent(eventId);
+    setEventSwitcherOpen(false);
+    setRecentSearch("");
+    // If switching away from Athena Summit while on a Summit-only tab, jump to Overview
+    if (
+      eventId !== "athena-summit" &&
+      (activeSection === "attendance" ||
+        activeSection === "scoring" ||
+        activeSection === "passcodes" ||
+        activeSection === "cash-prizes")
+    ) {
+      setActiveSection("overview");
+    }
+  };
+
+  // Segregated Event Registrations
   const summitRegs = useMemo(
-    () => registrations.filter((r) => r.eventSlug !== "mun-picnic"),
+    () => registrations.filter((r) => r.eventSlug === "athena-summit"),
     [registrations]
   );
   const picnicRegs = useMemo(
     () => registrations.filter((r) => r.eventSlug === "mun-picnic"),
     [registrations]
   );
+  const wsdcRegs = useMemo(
+    () => registrations.filter((r) => r.eventSlug === "athena-wsdc"),
+    [registrations]
+  );
 
-  const pendingCount = registrations.filter((r) => r.status === "pending").length;
-  const approvedCount = registrations.filter((r) => r.status === "approved").length;
-  const rejectedCount = registrations.filter((r) => r.status === "rejected").length;
+  const activeRegs = useMemo(() => {
+    if (selectedEvent === "athena-summit") return summitRegs;
+    if (selectedEvent === "mun-picnic") return picnicRegs;
+    return wsdcRegs;
+  }, [selectedEvent, summitRegs, picnicRegs, wsdcRegs]);
 
-  const summitApproved = summitRegs.filter((r) => r.status === "approved").length;
-  const picnicApproved = picnicRegs.filter((r) => r.status === "approved").length;
+  const pendingCount = activeRegs.filter((r) => r.status === "pending").length;
+  const approvedCount = activeRegs.filter((r) => r.status === "approved").length;
+  const rejectedCount = activeRegs.filter((r) => r.status === "rejected").length;
 
   const currentSummitFee = getCurrentRegistrationFee();
   const isChildrensSale = isChildrensDaySaleActive();
 
   const {
     confirmedRevenue,
-    earlyBirdSummitApproved,
-    childrensDaySummitApproved,
-    regularFeeSummitApproved,
+    revenueBreakdown,
   } = useMemo(() => {
-    const approvedSummit = registrations
-      .filter((r) => r.status === "approved" && r.eventSlug !== "mun-picnic")
+    if (selectedEvent === "mun-picnic") {
+      const approvedPicnicCount = picnicRegs.filter((r) => r.status === "approved").length;
+      return {
+        confirmedRevenue: approvedPicnicCount * 100,
+        revenueBreakdown: `${approvedPicnicCount} Picnic Passes (₹100 each)`,
+      };
+    }
+
+    if (selectedEvent === "athena-wsdc") {
+      const approvedWsdcCount = wsdcRegs.filter((r) => r.status === "approved").length;
+      return {
+        confirmedRevenue: 0,
+        revenueBreakdown:
+          approvedWsdcCount > 0
+            ? `${approvedWsdcCount} Confirmed WSDC Entries`
+            : "Registrations opening soon (January 2027)",
+      };
+    }
+
+    const approvedSummit = summitRegs
+      .filter((r) => r.status === "approved")
       .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
 
     let earlyBird = 0;
@@ -185,26 +265,17 @@ export default function AdminPage() {
       }
     });
 
-    const approvedPicnicCount = registrations.filter(
-      (r) => r.status === "approved" && r.eventSlug === "mun-picnic"
-    ).length;
-    const picnicRev = approvedPicnicCount * 100;
-
     return {
-      confirmedRevenue: summitRev + picnicRev,
-      earlyBirdSummitApproved: earlyBird,
-      childrensDaySummitApproved: childrensDay,
-      regularFeeSummitApproved: regular,
+      confirmedRevenue: summitRev,
+      revenueBreakdown: `${earlyBird} Early-Bird (₹1,000) + ${childrensDay} Sale (₹1,100) + ${regular} Regular (₹1,300)`,
     };
-  }, [registrations]);
+  }, [selectedEvent, summitRegs, picnicRegs, wsdcRegs]);
 
   const totalSummitCapacity = 280;
 
-  // Filtered recent registrations
+  // Filtered registrations for the currently selected event
   const filteredRecent = useMemo(() => {
-    return registrations.filter((r) => {
-      if (recentFilter === "athena-summit" && r.eventSlug === "mun-picnic") return false;
-      if (recentFilter === "mun-picnic" && r.eventSlug !== "mun-picnic") return false;
+    return activeRegs.filter((r) => {
       if (!recentSearch.trim()) return true;
       const q = recentSearch.toLowerCase();
       return (
@@ -214,10 +285,10 @@ export default function AdminPage() {
         (r.assignedCommittee && r.assignedCommittee.toLowerCase().includes(q))
       );
     });
-  }, [registrations, recentFilter, recentSearch]);
+  }, [activeRegs, recentSearch]);
 
   const exportToCSV = () => {
-    if (registrations.length === 0) return;
+    if (activeRegs.length === 0) return;
     const headers = [
       "ID",
       "Event",
@@ -232,7 +303,7 @@ export default function AdminPage() {
       "Created At",
     ];
 
-    const rows = registrations.map((r) => [
+    const rows = activeRegs.map((r) => [
       `"${r.id}"`,
       `"${r.eventSlug}"`,
       `"${r.name.replace(/"/g, '""')}"`,
@@ -254,7 +325,7 @@ export default function AdminPage() {
     link.setAttribute("href", encodedUri);
     link.setAttribute(
       "download",
-      `athena_delegates_${new Date().toISOString().slice(0, 10)}.csv`
+      `${selectedEvent}_delegates_${new Date().toISOString().slice(0, 10)}.csv`
     );
     document.body.appendChild(link);
     link.click();
@@ -266,25 +337,63 @@ export default function AdminPage() {
     label: string;
     icon: React.ElementType;
     badge?: string;
-  }> = [
-    { id: "overview", label: "Overview & KPIs", icon: LayoutDashboard },
-    { id: "attendance", label: "Gate Attendance", icon: UserCheck, badge: "Live" },
-    { id: "scoring", label: "Live Chair Scoring", icon: FileSpreadsheet, badge: "Sync" },
-    { id: "passcodes", label: "Chair Passcodes", icon: KeyRound },
-    { id: "cash-prizes", label: "Cash Prize Claims", icon: Trophy, badge: "UPI" },
-    {
-      id: "registry",
-      label: "Delegate Registry",
-      icon: Users,
-      badge: String(registrations.length),
-    },
-    {
-      id: "donations",
-      label: "Donations Log",
-      icon: Heart,
-      badge: String(donations.length),
-    },
-  ];
+  }> = useMemo(() => {
+    if (selectedEvent === "athena-summit") {
+      return [
+        { id: "overview", label: "Overview & KPIs", icon: LayoutDashboard },
+        { id: "attendance", label: "Gate Attendance", icon: UserCheck, badge: "Live" },
+        { id: "scoring", label: "Live Chair Scoring", icon: FileSpreadsheet, badge: "Sync" },
+        { id: "passcodes", label: "Chair Passcodes", icon: KeyRound },
+        { id: "cash-prizes", label: "Cash Prize Claims", icon: Trophy, badge: "UPI" },
+        {
+          id: "registry",
+          label: "Summit Registry",
+          icon: Users,
+          badge: String(summitRegs.length),
+        },
+        {
+          id: "donations",
+          label: "Donations Log",
+          icon: Heart,
+          badge: String(donations.length),
+        },
+      ];
+    }
+
+    if (selectedEvent === "mun-picnic") {
+      return [
+        { id: "overview", label: "Overview & KPIs", icon: LayoutDashboard },
+        {
+          id: "registry",
+          label: "Picnic Registry",
+          icon: Users,
+          badge: String(picnicRegs.length),
+        },
+        {
+          id: "donations",
+          label: "Donations Log",
+          icon: Heart,
+          badge: String(donations.length),
+        },
+      ];
+    }
+
+    return [
+      { id: "overview", label: "Overview & KPIs", icon: LayoutDashboard },
+      {
+        id: "registry",
+        label: "WSDC Registry",
+        icon: Users,
+        badge: String(wsdcRegs.length),
+      },
+      {
+        id: "donations",
+        label: "Donations Log",
+        icon: Heart,
+        badge: String(donations.length),
+      },
+    ];
+  }, [selectedEvent, summitRegs.length, picnicRegs.length, wsdcRegs.length, donations.length]);
 
   // ============================================================================
   // ADMIN LOGIN GATE (Full-Screen, No Web Navbar)
@@ -357,14 +466,14 @@ export default function AdminPage() {
   const sidebarContent = (
     <div className="flex flex-col h-full bg-[#120a1f] border-r-2 border-white/15 text-cream">
       {/* Brand Header */}
-      <div className="p-5 border-b-2 border-white/15 flex items-center justify-between">
+      <div className="p-5 border-b border-white/10 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Image
-            src="/logo.jpeg"
+            src="/logo.png"
             alt="Project Athena"
             width={38}
             height={38}
-            className="border-2 border-gold shadow-[2px_2px_0px_0px_#000]"
+            className="border-2 border-gold shadow-[2px_2px_0px_0px_#000] bg-[#dfd3b8]"
           />
           <div>
             <span className="font-heading text-base font-black uppercase tracking-tight text-cream block leading-none">
@@ -382,6 +491,66 @@ export default function AdminPage() {
         >
           <X size={16} />
         </button>
+      </div>
+
+      {/* Event Switcher Dropdown (AfterBoards-style Workspace Selector) */}
+      <div className="px-3.5 py-3 border-b-2 border-white/15 relative">
+        <button
+          type="button"
+          onClick={() => setEventSwitcherOpen((prev) => !prev)}
+          className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#0b0714] border-2 border-white/20 hover:border-gold/70 text-left transition-all cursor-pointer shadow-[2px_2px_0px_0px_#000]"
+        >
+          <div className="min-w-0">
+            <div className="text-xs font-heading font-black text-cream truncate">
+              {activeEventMeta.shortLabel}
+            </div>
+            <div className="text-[10px] font-mono text-gold/80 truncate">
+              {activeEventMeta.meta}
+            </div>
+          </div>
+          <ChevronsUpDown size={15} className="text-cream/60 shrink-0" />
+        </button>
+
+        {eventSwitcherOpen && (
+          <div className="absolute left-3.5 right-3.5 top-[calc(100%-4px)] z-50 bg-[#140b24] border-2 border-gold/60 shadow-[6px_6px_0px_0px_#000000] p-1.5 space-y-1">
+            {ADMIN_EVENTS.map((ev) => {
+              const isSelected = ev.id === selectedEvent;
+              return (
+                <button
+                  key={ev.id}
+                  type="button"
+                  onClick={() => handleSelectEvent(ev.id)}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-left transition-all cursor-pointer border ${
+                    isSelected
+                      ? "bg-gold/15 border-gold text-cream"
+                      : "bg-transparent border-transparent hover:bg-white/5 text-cream/75"
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-heading font-extrabold truncate">
+                      {ev.name}
+                    </div>
+                    <div className="text-[10px] font-mono text-cream/50 truncate">
+                      {ev.meta}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span
+                      className={`px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase border ${
+                        ev.id === "athena-wsdc"
+                          ? "bg-sky-400/15 text-sky-300 border-sky-400/40"
+                          : "bg-white/5 text-cream/60 border-white/15"
+                      }`}
+                    >
+                      {ev.tag}
+                    </span>
+                    {isSelected && <Check size={13} className="text-gold" />}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Primary Sidebar Navigation */}
@@ -539,7 +708,7 @@ export default function AdminPage() {
             </button>
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-gold font-bold block">
-                Athena Summit 2026 • Secretariat Command Center
+                {activeEventMeta.name} • Secretariat Command Center
               </span>
               <h1 className="font-heading text-lg sm:text-xl font-black uppercase text-cream leading-tight">
                 {navItems.find((i) => i.id === activeSection)?.label || "Dashboard"}
@@ -587,10 +756,10 @@ export default function AdminPage() {
                     <Users size={16} className="text-gold" />
                   </div>
                   <p className="font-heading text-3xl sm:text-4xl text-cream font-black">
-                    {registrations.length}
+                    {activeRegs.length}
                   </p>
                   <span className="text-[10px] text-cream/40 font-mono mt-1 block">
-                    Summit: {summitRegs.length} • Picnic: {picnicRegs.length}
+                    {activeEventMeta.name}
                   </span>
                 </div>
 
@@ -623,7 +792,7 @@ export default function AdminPage() {
                     {approvedCount}
                   </p>
                   <span className="text-[10px] text-cream/40 font-mono mt-1 block">
-                    Summit: {summitApproved} • Picnic: {picnicApproved}
+                    Approved for {activeEventMeta.shortLabel}
                   </span>
                 </div>
 
@@ -638,7 +807,7 @@ export default function AdminPage() {
                     ₹{confirmedRevenue.toLocaleString("en-IN")}
                   </p>
                   <span className="text-[10px] text-cream/40 font-mono mt-1 block">
-                    {earlyBirdSummitApproved} Early-Bird (₹1,000) + {childrensDaySummitApproved} Sale (₹1,100) + {regularFeeSummitApproved} Regular (₹1,300) + {picnicApproved} Picnic (₹100)
+                    {revenueBreakdown}
                   </span>
                 </div>
 
@@ -658,7 +827,78 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              {/* 6-Committee Allocation Matrix Hub */}
+              {/* Event-Specific Overview Panel */}
+              {selectedEvent === "athena-wsdc" && (
+                <div className="bg-[#140b24] border-2 border-sky-400/40 p-6 sm:p-8 shadow-[6px_6px_0px_0px_#000000] space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-sky-300 text-[#0b0714] border border-black text-[10px] font-mono font-black uppercase tracking-wider">
+                          <Sparkles size={11} /> Upcoming • Online Championship
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs text-cream/60 font-mono">
+                          <Calendar size={12} className="text-gold" /> January 2027
+                        </span>
+                      </div>
+                      <h2 className="font-heading text-2xl sm:text-3xl text-cream font-black uppercase mt-2">
+                        Athena WSDC 2027 — <span className="text-gold">Online Debate Workspace</span>
+                      </h2>
+                      <p className="text-xs text-cream/65 mt-1 max-w-2xl">
+                        World Schools Debating Championship (WSDC) format • 100% Online • &ldquo;Think you can hold the floor? Prove it in January.&rdquo; Registrations opening soon.
+                      </p>
+                    </div>
+                    <Link
+                      href="/events/athena-wsdc"
+                      target="_blank"
+                      className="px-4 py-2.5 bg-gold text-[#0b0714] border-2 border-black text-xs font-mono font-black uppercase shadow-[3px_3px_0px_0px_#000] hover:bg-gold-light"
+                    >
+                      Open Public Event Page ↗
+                    </Link>
+                  </div>
+                  <div className="grid sm:grid-cols-3 gap-4 text-xs font-mono">
+                    <div className="bg-[#0b0714] border border-white/15 p-4">
+                      <span className="text-[10px] uppercase text-cream/45 block">Format</span>
+                      <span className="text-cream font-bold text-sm mt-1 block">World Schools (WSDC)</span>
+                    </div>
+                    <div className="bg-[#0b0714] border border-white/15 p-4">
+                      <span className="text-[10px] uppercase text-cream/45 block">Venue / Mode</span>
+                      <span className="text-sky-300 font-bold text-sm mt-1 block">100% Online</span>
+                    </div>
+                    <div className="bg-[#0b0714] border border-white/15 p-4">
+                      <span className="text-[10px] uppercase text-cream/45 block">Registration Status</span>
+                      <span className="text-gold font-bold text-sm mt-1 block">Opening Soon (Jan 2027)</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {selectedEvent === "mun-picnic" && (
+                <div className="bg-[#140b24] border-2 border-emerald-500/40 p-6 sm:p-8 shadow-[6px_6px_0px_0px_#000000] space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+                    <div>
+                      <span className="px-2.5 py-0.5 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold uppercase tracking-wider">
+                        Completed Event Archive • 11 October 2026
+                      </span>
+                      <h2 className="font-heading text-2xl text-cream font-black uppercase mt-2">
+                        Athena MUN Picnic — Energy Park, Patna
+                      </h2>
+                      <p className="text-xs text-cream/65 mt-1">
+                        Potluck, diplomacy games, networking &amp; Eldr Education training workshop. All Picnic registrations and revenue are segregated here.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSection("registry")}
+                      className="px-4 py-2.5 bg-gold text-[#0b0714] border-2 border-black text-xs font-mono font-black uppercase shadow-[3px_3px_0px_0px_#000] cursor-pointer"
+                    >
+                      View Picnic Registry ({picnicRegs.length}) →
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* 6-Committee Allocation Matrix Hub (Athena Summit Only) */}
+              {selectedEvent === "athena-summit" && (
               <div className="bg-[#140b24] border-2 border-white/15 p-6 sm:p-8 shadow-[6px_6px_0px_0px_#000000] space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
                   <div>
@@ -762,6 +1002,7 @@ export default function AdminPage() {
                   })}
                 </div>
               </div>
+              )}
             </>
           )}
 
@@ -794,34 +1035,14 @@ export default function AdminPage() {
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
                 <div>
                   <h2 className="font-heading text-2xl text-cream font-bold">
-                    Delegate Master Register ({filteredRecent.length})
+                    {activeEventMeta.name} Register ({filteredRecent.length})
                   </h2>
                   <p className="text-xs text-cream/50 mt-0.5">
-                    Complete searchable registry of all delegate submissions across events
+                    Segregated searchable registry for {activeEventMeta.name}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center bg-[#0b0714] border border-white/15 p-1 text-xs font-mono">
-                    {(["all", "athena-summit", "mun-picnic"] as const).map((filterOpt) => (
-                      <button
-                        key={filterOpt}
-                        onClick={() => setRecentFilter(filterOpt)}
-                        className={`px-3 py-1 font-bold uppercase transition-colors cursor-pointer ${
-                          recentFilter === filterOpt
-                            ? "bg-gold text-[#0b0714]"
-                            : "text-cream/60 hover:text-cream"
-                        }`}
-                      >
-                        {filterOpt === "all"
-                          ? "All"
-                          : filterOpt === "athena-summit"
-                            ? "Summit"
-                            : "Picnic"}
-                      </button>
-                    ))}
-                  </div>
-
                   <div className="relative w-full sm:w-64">
                     <Search
                       size={14}

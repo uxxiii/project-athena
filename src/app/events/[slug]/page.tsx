@@ -10,7 +10,7 @@ import { SummitVenueSection } from "@/components/events/SummitVenueSection";
 import { RegistrationForm } from "@/components/registration/RegistrationForm";
 import { PicnicRegistrationForm } from "@/components/registration/PicnicRegistrationForm";
 import { ScrollToRegister } from "@/components/registration/ScrollToRegister";
-import { BookOpen, Utensils, Trophy, Users } from "lucide-react";
+import { BookOpen, Utensils, Trophy, Users, Globe, MessageSquare, Calendar, Sparkles } from "lucide-react";
 
 interface EventDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -31,6 +31,90 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
   const event = getEventBySlug(slug);
 
   if (!event) notFound();
+
+  // Athena WSDC 2027 (Online World Schools Format — Coming Soon)
+  if (event.slug === "athena-wsdc") {
+    return (
+      <div className="min-h-screen pt-28 pb-24 px-4 sm:px-6 relative overflow-hidden">
+        <div className="mx-auto max-w-5xl space-y-12">
+          {/* Hero Card */}
+          <div className="snow-card bg-[#140b24] border-2 border-gold/50 p-8 sm:p-12 shadow-[8px_8px_0px_0px_#000000] relative">
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-sky-300 text-[#0b0714] border-2 border-black font-mono text-xs font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
+                <Sparkles size={13} /> Registrations Open Soon
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0b0714] text-gold border border-gold/40 font-mono text-xs font-bold uppercase tracking-wider">
+                <Globe size={13} /> 100% Online Championship
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0b0714] text-cream/80 border border-white/15 font-mono text-xs font-bold uppercase tracking-wider">
+                <Calendar size={13} className="text-gold" /> January 2027
+              </span>
+            </div>
+
+            <h1 className="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-cream leading-[1.05]">
+              Think you can hold the floor?{" "}
+              <span className="text-gold block mt-2">Prove it in January.</span>
+            </h1>
+
+            <p className="mt-6 text-base sm:text-lg text-cream/80 max-w-2xl leading-relaxed">
+              <strong className="text-gold">Athena WSDC 2027</strong> is a World Schools Debating Championship format tournament conducted entirely <strong className="text-cream">online</strong>. Bring your sharpest arguments, strategic rebuttals, and poised floor command.
+            </p>
+
+            <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-4">
+              <div className="px-5 py-3 bg-gold/15 border-2 border-gold text-gold font-mono text-xs font-black uppercase tracking-wider">
+                Registrations Opening Soon — Stay Tuned
+              </div>
+              <span className="text-xs font-mono text-cream/55">
+                Format: World Schools (WSDC) • Mode: Online
+              </span>
+            </div>
+          </div>
+
+          {/* Key Highlights */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                icon: Globe,
+                title: "100% Online",
+                desc: "Compete seamlessly from anywhere in the country with structured virtual debate rooms.",
+              },
+              {
+                icon: MessageSquare,
+                title: "WSDC Format",
+                desc: "Authentic World Schools structure with substantive speeches, POIs, and reply speeches.",
+              },
+              {
+                icon: BookOpen,
+                title: "Prepared & Impromptu",
+                desc: "Balanced mix of researched motions and quick-prep impromptu rounds to test true adaptability.",
+              },
+              {
+                icon: Trophy,
+                title: "Tab & Adjudication",
+                desc: "Transparent scoring, constructive oral adjudications, and championship awards.",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="snow-card bg-[#140b24] border-2 border-white/15 p-6 shadow-[4px_4px_0px_0px_#000] space-y-3"
+                >
+                  <div className="h-11 w-11 flex items-center justify-center bg-gold/15 border border-gold/40 text-gold">
+                    <Icon size={20} />
+                  </div>
+                  <h2 className="font-heading text-lg font-extrabold text-cream uppercase">
+                    {item.title}
+                  </h2>
+                  <p className="text-xs text-cream/65 leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // MUN Picnic Experience
   if (event.slug === "mun-picnic") {

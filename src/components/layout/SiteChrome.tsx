@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { DiwaliDecor } from "@/components/festive/DiwaliDecor";
+import { WinterDecor } from "@/components/festive/WinterDecor";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -23,7 +23,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <DiwaliDecor />
+      <WinterDecor />
       <Navbar />
       <main id="main-content" className="flex-1">
         {children}

@@ -26,12 +26,12 @@ export const metadata: Metadata = {
   description:
     "Project Athena: a summit platform fostering diplomatic excellence and global discourse.",
   icons: {
-    icon: "/logo.jpeg",
-    shortcut: "/logo.jpeg",
-    apple: "/logo.jpeg",
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
     other: [
-      { rel: "icon", url: "/logo.jpeg" },
-      { rel: "apple-touch-icon", url: "/logo.jpeg" },
+      { rel: "icon", url: "/logo.png" },
+      { rel: "apple-touch-icon", url: "/logo.png" },
     ],
   },
 };
