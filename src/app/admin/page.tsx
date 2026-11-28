@@ -32,7 +32,6 @@ import {
   Globe,
   ChevronsUpDown,
   Check,
-  Sparkles,
   Calendar,
 } from "lucide-react";
 import type { Registration, AvailabilitySnapshot } from "@/lib/types";
@@ -834,7 +833,7 @@ export default function AdminPage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-sky-300 text-[#0b0714] border border-black text-[10px] font-mono font-black uppercase tracking-wider">
-                          <Sparkles size={11} /> Upcoming • Online Championship
+                          Upcoming • Online Championship
                         </span>
                         <span className="inline-flex items-center gap-1 text-xs text-cream/60 font-mono">
                           <Calendar size={12} className="text-gold" /> January 2027

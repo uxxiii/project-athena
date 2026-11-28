@@ -15,7 +15,6 @@ import {
   BookOpen,
   MessageSquare,
   Trophy,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { HomeSponsorSection } from "@/components/sponsors/HomeSponsorSection";
@@ -187,9 +186,8 @@ export default function HomePage() {
               {/* Punchy Sticker Badge */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
                 <div className="inline-block transform -rotate-1">
-                  <div className="px-5 py-2 bg-gold border-2 border-black text-[#0b0714] font-black text-xs sm:text-sm uppercase tracking-wider shadow-[3px_3px_0px_0px_#000000] inline-flex items-center gap-1.5">
-                    <Sparkles size={14} />
-                    <span>Athena WSDC 2027 • Online</span>
+                  <div className="px-5 py-2 bg-gold border-2 border-black text-[#0b0714] font-black text-xs sm:text-sm uppercase tracking-wider shadow-[3px_3px_0px_0px_#000000]">
+                    Athena WSDC 2027 • Online
                   </div>
                 </div>
                 <span className="px-3 py-1.5 bg-[#140b24] border border-gold/40 text-gold font-mono text-[11px] font-bold uppercase tracking-wider">

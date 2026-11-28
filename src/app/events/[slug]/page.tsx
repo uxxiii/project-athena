@@ -10,7 +10,7 @@ import { SummitVenueSection } from "@/components/events/SummitVenueSection";
 import { RegistrationForm } from "@/components/registration/RegistrationForm";
 import { PicnicRegistrationForm } from "@/components/registration/PicnicRegistrationForm";
 import { ScrollToRegister } from "@/components/registration/ScrollToRegister";
-import { BookOpen, Utensils, Trophy, Users, Globe, MessageSquare, Calendar, Sparkles } from "lucide-react";
+import { BookOpen, Utensils, Trophy, Users, Globe, MessageSquare, Calendar } from "lucide-react";
 
 interface EventDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -41,7 +41,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
           <div className="snow-card bg-[#140b24] border-2 border-gold/50 p-8 sm:p-12 shadow-[8px_8px_0px_0px_#000000] relative">
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-sky-300 text-[#0b0714] border-2 border-black font-mono text-xs font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
-                <Sparkles size={13} /> Registrations Open Soon
+                Registrations Open Soon
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0b0714] text-gold border border-gold/40 font-mono text-xs font-bold uppercase tracking-wider">
                 <Globe size={13} /> 100% Online Championship
