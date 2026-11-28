@@ -39,11 +39,11 @@ export function Footer() {
 
             <div className="flex items-center gap-3">
               <Image
-                src="/logo.jpeg"
+                src="/logo.png"
                 alt="Project Athena"
                 width={48}
                 height={48}
-                className="border-2 border-white/20 shadow-[2px_2px_0px_0px_#000000]"
+                className="border-2 border-gold/60 bg-[#dfd3b8] shadow-[2px_2px_0px_0px_#000000]"
               />
               <div>
                 <p className="font-heading text-2xl sm:text-3xl text-cream font-extrabold uppercase tracking-tight">Project Athena</p>
@@ -59,9 +59,9 @@ export function Footer() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="p-4 bg-[#140b24] border-2 border-white/15 shadow-[3px_3px_0px_0px_#000000]">
-                <p className="font-bold text-xs uppercase text-gold/90 font-mono tracking-wider">Summit Convening</p>
-                <p className="text-sm text-cream font-medium mt-0.5">Athena Summit • 20–21 Nov 2026</p>
-                <p className="text-[11px] text-cream/60 font-mono mt-0.5">Day 1: Bishop Scott Sr. Sec. Girls&apos; School • Day 2: CNLU, Patna</p>
+                <p className="font-bold text-xs uppercase text-gold/90 font-mono tracking-wider">Up Next</p>
+                <p className="text-sm text-cream font-medium mt-0.5">Athena WSDC 2027 • January 2027</p>
+                <p className="text-[11px] text-cream/60 font-mono mt-0.5">World Schools Format • 100% Online Championship</p>
               </div>
               <div className="p-4 bg-[#140b24] border-2 border-white/15 shadow-[3px_3px_0px_0px_#000000]">
                 <p className="font-bold text-xs uppercase text-gold/90 font-mono tracking-wider">Societal Mission</p>
@@ -113,8 +113,8 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/events/athena-summit#register" className="text-gold hover:underline flex items-center gap-1 transition-colors">
-                    <ArrowRight size={12} className="text-gold" /> Summit Registration
+                  <Link href="/events/athena-wsdc" className="text-gold hover:underline flex items-center gap-1 transition-colors">
+                    <ArrowRight size={12} className="text-gold" /> Athena WSDC 2027
                   </Link>
                 </li>
               </ul>

@@ -19,7 +19,6 @@ import {
 const desktopNavLinks = [
   { href: "/about", label: "About" },
   { href: "/events", label: "Events" },
-  { href: "/scorecard", label: "Scorecard" },
   { href: "/sponsors", label: "Sponsors" },
   { href: "/teams", label: "Teams" },
   { href: "/donate", label: "Fundraiser", badge: "Live" },
@@ -75,11 +74,11 @@ export function Navbar() {
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative flex items-center justify-center">
               <Image
-                src="/logo.jpeg"
+                src="/logo.png"
                 alt="Project Athena"
                 width={40}
                 height={40}
-                className="rounded-none border-2 border-white/30 shadow-[2px_2px_0px_0px_#000000] group-hover:scale-105 transition-transform duration-200"
+                className="rounded-none border-2 border-gold/60 bg-[#dfd3b8] shadow-[2px_2px_0px_0px_#000000] group-hover:scale-105 transition-transform duration-200"
               />
             </div>
             <div className="flex flex-col">
@@ -128,19 +127,12 @@ export function Navbar() {
 
           {/* Clean Integrated CTA & Mobile Trigger */}
           <div className="flex items-center space-x-3">
-            <Link href="/events/athena-summit#register" className="hidden sm:inline-flex">
+            <Link href="/events/athena-wsdc" className="hidden sm:inline-flex">
               <Button
                 size="sm"
                 className="font-extrabold text-xs uppercase px-4 sm:px-5 py-2 shadow-[3px_3px_0px_0px_#000000] hover:shadow-[5px_5px_0px_0px_#000000] flex items-center gap-1.5"
               >
-                <span>
-                  {isChildrensSale
-                    ? "Register · ₹1,100"
-                    : isDiwaliOffer
-                      ? "Register · ₹1,000"
-                      : "Register"}
-                </span>
-                {isDiwali && <span className="text-sm">🎈</span>}
+                <span>Athena WSDC 2027</span>
                 <ArrowRight size={14} />
               </Button>
             </Link>
@@ -206,9 +198,9 @@ export function Navbar() {
                     </span>
                   </div>
                 )}
-                <Link href="/events/athena-summit#register" onClick={() => setMobileOpen(false)}>
+                <Link href="/events/athena-wsdc" onClick={() => setMobileOpen(false)}>
                   <Button size="sm" className="w-full text-xs font-extrabold uppercase py-3 shadow-[4px_4px_0px_0px_#000000]">
-                    Register for Summit
+                    Athena WSDC 2027 →
                   </Button>
                 </Link>
               </div>
