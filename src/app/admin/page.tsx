@@ -45,6 +45,7 @@ import {
 } from "@/lib/diwali";
 import { AdminScorecardHub } from "@/components/admin/AdminScorecardHub";
 import { AdminCashPrizeHub } from "@/components/admin/AdminCashPrizeHub";
+import { CERTIFICATES } from "@/data/certificates";
 
 const ADMIN_PASSWORD = "athena-portal";
 
@@ -54,6 +55,7 @@ type AdminSection =
   | "scoring"
   | "passcodes"
   | "cash-prizes"
+  | "certificates"
   | "registry"
   | "donations";
 
@@ -177,7 +179,8 @@ export default function AdminPage() {
       (activeSection === "attendance" ||
         activeSection === "scoring" ||
         activeSection === "passcodes" ||
-        activeSection === "cash-prizes")
+        activeSection === "cash-prizes" ||
+        activeSection === "certificates")
     ) {
       setActiveSection("overview");
     }
@@ -344,6 +347,7 @@ export default function AdminPage() {
         { id: "scoring", label: "Live Chair Scoring", icon: FileSpreadsheet, badge: "Sync" },
         { id: "passcodes", label: "Chair Passcodes", icon: KeyRound },
         { id: "cash-prizes", label: "Cash Prize Claims", icon: Trophy, badge: "UPI" },
+        { id: "certificates", label: "Certificates", icon: Shield, badge: String(CERTIFICATES.length) },
         {
           id: "registry",
           label: "Summit Registry",
@@ -1177,6 +1181,78 @@ export default function AdminPage() {
              ================================================================ */}
           {activeSection === "cash-prizes" && (
             <AdminCashPrizeHub adminPassword={ADMIN_PASSWORD} />
+          )}
+
+          {/* ================================================================
+              VIEW 5C: ISSUED CERTIFICATES & CREDENTIAL REGISTRY
+             ================================================================ */}
+          {activeSection === "certificates" && (
+            <div className="bg-[#140b24] border-2 border-white/15 p-6 sm:p-8 shadow-[6px_6px_0px_0px_#000000] space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+                <div>
+                  <h2 className="font-heading text-2xl text-cream font-bold">
+                    Issued Winner Certificates ({CERTIFICATES.length})
+                  </h2>
+                  <p className="text-xs text-cream/55 mt-0.5">
+                    Every winner below can claim via Email OTP at <span className="text-gold font-mono">/certificates</span> or share their public <span className="text-gold font-mono">/verify/[id]</span> link.
+                  </p>
+                </div>
+                <Link
+                  href="/certificates"
+                  target="_blank"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-gold text-[#0b0714] border-2 border-black text-xs font-mono font-black uppercase shadow-[2px_2px_0px_0px_#000]"
+                >
+                  Open Claim Portal <ExternalLink size={13} />
+                </Link>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[780px] text-left text-xs font-sans">
+                  <thead className="border-b border-white/10 text-[10px] uppercase font-mono font-bold tracking-wider text-cream/50">
+                    <tr>
+                      <th className="pb-3 pr-4">Credential ID</th>
+                      <th className="pb-3 pr-4">Recipient</th>
+                      <th className="pb-3 pr-4">Committee</th>
+                      <th className="pb-3 pr-4">Award</th>
+                      <th className="pb-3 pr-4">Email (OTP)</th>
+                      <th className="pb-3">Verify Link</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/5 text-cream/85">
+                    {CERTIFICATES.map((cert) => (
+                      <tr key={cert.credentialId} className="hover:bg-white/[0.02]">
+                        <td className="py-3 pr-4 font-mono font-bold text-gold">
+                          {cert.credentialId}
+                        </td>
+                        <td className="py-3 pr-4 font-bold text-cream">
+                          {cert.recipientName}
+                        </td>
+                        <td className="py-3 pr-4 font-mono text-cream/75">
+                          {cert.committeeShort}
+                        </td>
+                        <td className="py-3 pr-4">
+                          <span className="px-2 py-0.5 bg-gold/15 border border-gold/40 text-gold font-mono text-[10px] font-bold uppercase">
+                            {cert.award}
+                          </span>
+                        </td>
+                        <td className="py-3 pr-4 font-mono text-[11px] text-cream/60">
+                          {cert.email}
+                        </td>
+                        <td className="py-3">
+                          <Link
+                            href={`/verify/${cert.credentialId}`}
+                            target="_blank"
+                            className="inline-flex items-center gap-1 font-mono text-[11px] text-emerald-400 hover:underline font-bold"
+                          >
+                            Open Verify <ExternalLink size={11} />
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           )}
 
           {/* ================================================================
