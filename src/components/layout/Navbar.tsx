@@ -19,7 +19,8 @@ import {
 const desktopNavLinks = [
   { href: "/about", label: "About" },
   { href: "/events", label: "Events" },
-  { href: "/certificates", label: "Certificates", badge: "New" },
+  { href: "/scorecard", label: "Scorecard", badge: "Live" },
+  { href: "/certificates", label: "Certificates" },
   { href: "/sponsors", label: "Sponsors" },
   { href: "/teams", label: "Teams" },
   { href: "/donate", label: "Fundraiser" },

@@ -98,6 +98,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/scorecard" className="hover:text-gold hover:underline flex items-center gap-1 transition-colors">
+                    <ArrowRight size={12} className="text-cream/40" /> Summit Scorecard
+                  </Link>
+                </li>
+                <li>
                   <Link href="/certificates" className="hover:text-gold hover:underline flex items-center gap-1 transition-colors">
                     <ArrowRight size={12} className="text-cream/40" /> Certificates &amp; Verify
                   </Link>
