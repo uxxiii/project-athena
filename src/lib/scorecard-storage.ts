@@ -56,7 +56,7 @@ export const DEFAULT_COMMITTEE_PASSCODES: Record<string, string> = {
   ip: "ATH-IP-9426",
 };
 
-export const ADMIN_MASTER_PASSWORD = "athena-portal";
+export const ADMIN_MASTER_PASSWORD = "ashweasly";
 
 function createDefaultColumns(prefix = "col"): ScoreColumn[] {
   return [

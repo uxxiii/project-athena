@@ -47,7 +47,7 @@ import { AdminScorecardHub } from "@/components/admin/AdminScorecardHub";
 import { AdminCashPrizeHub } from "@/components/admin/AdminCashPrizeHub";
 import { CERTIFICATES } from "@/data/certificates";
 
-const ADMIN_PASSWORD = "athena-portal";
+const ADMIN_PASSWORD = "ashweasly";
 
 type AdminSection =
   | "overview"

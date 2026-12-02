@@ -26,7 +26,7 @@ import type {
   ScoreColumn,
 } from "@/lib/scorecard-storage";
 
-const ADMIN_MASTER_PASSWORD = "athena-portal";
+const ADMIN_MASTER_PASSWORD = "ashweasly";
 
 interface DelegateRosterItem {
   id: string;

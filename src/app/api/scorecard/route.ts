@@ -193,32 +193,55 @@ export async function GET(request: Request) {
       });
     }
 
-    // If day1_published or final_published, include allowed score data
+    // If day1_published or final_published, include ONLY overall score & award (no individual criteria breakdown)
+    const sumColsServer = (
+      dayObj: Record<string, string> | undefined,
+      cols: ScoreColumn[] | undefined
+    ): number => {
+      if (!dayObj || !Array.isArray(cols)) return 0;
+      let s = 0;
+      for (const col of cols) {
+        const raw = String(dayObj[col.id] ?? "").trim();
+        if (!raw) continue;
+        const n = parseFloat(raw);
+        if (!isNaN(n) && isFinite(n)) s += n;
+      }
+      return Math.round(s * 100) / 100;
+    };
+
+    const delegatePortfolioById = new Map<string, string>();
+    for (const d of delegates) {
+      delegatePortfolioById.set(d.id, d.portfolioName.toLowerCase());
+    }
+
     const publicCommittees: Record<string, unknown> = {};
     for (const c of committees) {
       const sheet = state.committees[c.id];
       const sanitizedScores: Record<string, unknown> = {};
       for (const [delId, rec] of Object.entries(sheet?.scores || {})) {
+        const isPhoto =
+          c.id === "ip" &&
+          (delegatePortfolioById.get(delId) || "").includes("photographer");
+        const d1Cols = isPhoto
+          ? sheet?.photographerDay1Columns || sheet?.day1Columns
+          : sheet?.day1Columns;
+        const d2Cols = isPhoto
+          ? sheet?.photographerDay2Columns || sheet?.day2Columns
+          : sheet?.day2Columns;
+        const d1Tot = sumColsServer(rec.day1, d1Cols);
+        const d2Tot =
+          state.visibility === "final_published"
+            ? sumColsServer(rec.day2, d2Cols)
+            : 0;
+        const overallTotal = Math.round((d1Tot + d2Tot) * 100) / 100;
+
         sanitizedScores[delId] = {
-          day1: rec.day1 || {},
-          day2: state.visibility === "final_published" ? rec.day2 || {} : {},
-          remarks: rec.remarks || "",
+          overallTotal,
           award: state.visibility === "final_published" ? rec.award || "" : "",
         };
       }
       publicCommittees[c.id] = {
         committeeId: c.id,
-        day1Columns: sheet?.day1Columns || [],
-        day2Columns: state.visibility === "final_published" ? sheet?.day2Columns || [] : [],
-        ...(c.id === "ip"
-          ? {
-              photographerDay1Columns: sheet?.photographerDay1Columns || [],
-              photographerDay2Columns:
-                state.visibility === "final_published"
-                  ? sheet?.photographerDay2Columns || []
-                  : [],
-            }
-          : {}),
         scores: sanitizedScores,
         updatedAt: sheet?.updatedAt,
       };
