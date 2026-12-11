@@ -3837,6 +3837,23 @@ export const CERTIFICATES: CertificateRecord[] = [
     "issuedBy": "Project Athena",
     "collaborators": "In collaboration with Startup Cell & CIILE at CNLU \u2022 Startly Innovations \u2022 Powered by Eldr Education",
     "imageUrl": "/certificates/summit-2026/participation/ATH-2026-PART-0110.jpg"
+  },
+  {
+    "credentialId": "ATH-2026-PART-0028",
+    "regId": "ATH-SUMMIT-028",
+    "recipientName": "Mohit Kumar",
+    "email": "work.mohitkr@outlook.com",
+    "committeeId": "lok-sabha",
+    "committeeShort": "Lok Sabha",
+    "committeeName": "Lok Sabha",
+    "award": "Certificate of Participation",
+    "category": "participation",
+    "eventTitle": "Athena Startup and MUN Summit 2026",
+    "eventDates": "20\u201321 November 2026",
+    "issueDate": "2026-11-21",
+    "issuedBy": "Project Athena",
+    "collaborators": "In collaboration with Startup Cell & CIILE at CNLU \u2022 Startly Innovations \u2022 Powered by Eldr Education",
+    "imageUrl": "/certificates/summit-2026/participation/ATH-2026-PART-0028.jpg"
   }
 ];
 
