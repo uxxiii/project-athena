@@ -151,7 +151,7 @@ export default function CertificatesPortalPage() {
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 bg-[#140b24] border border-gold/40 text-xs font-mono text-cream/80">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>
-              <strong className="text-gold">Winner Certificates</strong> are live now • Participation Certificates releasing shortly
+              <strong className="text-gold">Winner &amp; Participation Certificates</strong> are live now for all Athena Summit 2026 delegates
             </span>
           </div>
         </div>

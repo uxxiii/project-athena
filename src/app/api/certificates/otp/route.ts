@@ -185,7 +185,7 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             error:
-              "No released certificate matched that Email or Reg ID. Currently, Award Winner certificates are live — Participation certificates will be released shortly.",
+              "No certificate matched that Email or Reg ID. Please double-check the email address or Reg ID you used during Athena Summit 2026 registration.",
           },
           { status: 404 }
         );

@@ -68,28 +68,28 @@ const ADMIN_EVENTS: Array<{
   meta: string;
   tag: string;
 }> = [
-  {
-    id: "athena-wsdc",
-    name: "Athena WSDC 2027",
-    shortLabel: "Athena WSDC 2027",
-    meta: "Online • Jan 2027",
-    tag: "Upcoming",
-  },
-  {
-    id: "athena-summit",
-    name: "Athena Summit 2026",
-    shortLabel: "Athena Summit",
-    meta: "Patna • Nov 2026",
-    tag: "Summit",
-  },
-  {
-    id: "mun-picnic",
-    name: "Athena MUN Picnic",
-    shortLabel: "MUN Picnic",
-    meta: "Energy Park • Oct 2026",
-    tag: "Archive",
-  },
-];
+    {
+      id: "athena-wsdc",
+      name: "Athena WSDC 2027",
+      shortLabel: "Athena WSDC 2027",
+      meta: "Online • Jan 2027",
+      tag: "Upcoming",
+    },
+    {
+      id: "athena-summit",
+      name: "Athena Summit 2026",
+      shortLabel: "Athena Summit",
+      meta: "Patna • Nov 2026",
+      tag: "Summit",
+    },
+    {
+      id: "mun-picnic",
+      name: "Athena MUN Picnic",
+      shortLabel: "MUN Picnic",
+      meta: "Energy Park • Oct 2026",
+      tag: "Archive",
+    },
+  ];
 
 type Donation = {
   id: string;
@@ -523,11 +523,10 @@ export default function AdminPage() {
                   key={ev.id}
                   type="button"
                   onClick={() => handleSelectEvent(ev.id)}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-left transition-all cursor-pointer border ${
-                    isSelected
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-left transition-all cursor-pointer border ${isSelected
                       ? "bg-gold/15 border-gold text-cream"
                       : "bg-transparent border-transparent hover:bg-white/5 text-cream/75"
-                  }`}
+                    }`}
                 >
                   <div className="min-w-0">
                     <div className="text-xs font-heading font-extrabold truncate">
@@ -539,11 +538,10 @@ export default function AdminPage() {
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     <span
-                      className={`px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase border ${
-                        ev.id === "athena-wsdc"
+                      className={`px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase border ${ev.id === "athena-wsdc"
                           ? "bg-sky-400/15 text-sky-300 border-sky-400/40"
                           : "bg-white/5 text-cream/60 border-white/15"
-                      }`}
+                        }`}
                     >
                       {ev.tag}
                     </span>
@@ -572,11 +570,10 @@ export default function AdminPage() {
                 setActiveSection(item.id);
                 setMobileSidebarOpen(false);
               }}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider border-2 transition-all cursor-pointer ${
-                isActive
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider border-2 transition-all cursor-pointer ${isActive
                   ? "bg-gold text-[#0b0714] border-black font-black shadow-[3px_3px_0px_0px_#000000]"
                   : "bg-[#140b24] text-cream/80 border-transparent hover:border-white/20 hover:text-white"
-              }`}
+                }`}
             >
               <span className="flex items-center gap-2.5">
                 <Icon size={15} className={isActive ? "text-[#0b0714]" : "text-gold"} />
@@ -584,11 +581,10 @@ export default function AdminPage() {
               </span>
               {item.badge && (
                 <span
-                  className={`px-1.5 py-0.5 text-[9px] font-black border ${
-                    isActive
+                  className={`px-1.5 py-0.5 text-[9px] font-black border ${isActive
                       ? "bg-[#0b0714] text-gold border-black"
                       : "bg-[#0b0714] text-gold border-gold/30"
-                  }`}
+                    }`}
                 >
                   {item.badge}
                 </span>
@@ -902,109 +898,107 @@ export default function AdminPage() {
 
               {/* 6-Committee Allocation Matrix Hub (Athena Summit Only) */}
               {selectedEvent === "athena-summit" && (
-              <div className="bg-[#140b24] border-2 border-white/15 p-6 sm:p-8 shadow-[6px_6px_0px_0px_#000000] space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 bg-gold/15 text-gold border border-gold/30 text-[10px] font-mono font-bold uppercase tracking-wider">
-                        Athena Summit 2026
-                      </span>
-                      <span className="text-xs text-cream/50 font-mono">
-                        Total Capacity: {totalSummitCapacity} Seats
-                      </span>
-                    </div>
-                    <h2 className="font-heading text-2xl text-cream font-bold mt-1">
-                      Committee Allocation Matrix (6 Active Assemblies)
-                    </h2>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setActiveSection("attendance")}
-                      className="px-3.5 py-2 bg-gold text-[#0b0714] border-2 border-black text-xs font-mono font-black uppercase shadow-[2px_2px_0px_0px_#000] cursor-pointer"
-                    >
-                      Open Gate Attendance →
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveSection("scoring")}
-                      className="px-3.5 py-2 bg-[#0b0714] text-gold border-2 border-gold/50 text-xs font-mono font-bold uppercase cursor-pointer"
-                    >
-                      Open Live Chair Scoring →
-                    </button>
-                  </div>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {committees.map((c) => {
-                    const commAvail = availability?.committees[c.id];
-                    const taken = commAvail?.taken ?? 0;
-                    const total = commAvail?.total ?? c.maxDelegates;
-                    const available = commAvail?.available ?? total - taken;
-                    const fillPct = total > 0 ? Math.round((taken / total) * 100) : 0;
-                    const isFull = taken >= total;
-
-                    return (
-                      <div
-                        key={c.id}
-                        className="bg-[#0b0714] border-2 border-white/10 p-5 space-y-3 shadow-[3px_3px_0px_0px_#000000] hover:border-gold/50 transition-colors"
-                      >
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <span className="font-heading text-xl text-gold font-bold block">
-                              {c.name}
-                            </span>
-                            <span className="text-xs text-cream/70 font-sans line-clamp-1">
-                              {c.fullName}
-                            </span>
-                          </div>
-                          <span
-                            className={`text-[10px] font-mono px-2 py-0.5 border font-bold ${
-                              isFull
-                                ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
-                                : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
-                            }`}
-                          >
-                            {isFull ? "CAP REACHED" : `${available} LEFT`}
-                          </span>
-                        </div>
-
-                        <div className="space-y-1.5 pt-1">
-                          <div className="flex justify-between text-xs font-mono">
-                            <span className="text-cream/50">Seats Claimed:</span>
-                            <span className="text-cream font-bold">
-                              {taken} / {total} ({fillPct}%)
-                            </span>
-                          </div>
-
-                          <div className="h-2 bg-purple-deep border border-white/10 overflow-hidden">
-                            <div
-                              className={`h-full transition-all duration-500 ${
-                                isFull ? "bg-rose-500" : "bg-gold"
-                              }`}
-                              style={{ width: `${Math.min(100, fillPct)}%` }}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[11px] font-mono">
-                          <span className="text-cream/40">
-                            Fee: ₹{currentSummitFee.toLocaleString("en-IN")}
-                            {isChildrensSale ? " (Sale)" : ""}
-                          </span>
-                          <Link
-                            href={`/admin/payments?committee=${c.id}`}
-                            className="text-gold hover:text-gold-light inline-flex items-center gap-1 font-bold"
-                          >
-                            View Allocations <ChevronRight size={12} />
-                          </Link>
-                        </div>
+                <div className="bg-[#140b24] border-2 border-white/15 p-6 sm:p-8 shadow-[6px_6px_0px_0px_#000000] space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="px-2.5 py-0.5 bg-gold/15 text-gold border border-gold/30 text-[10px] font-mono font-bold uppercase tracking-wider">
+                          Athena Summit 2026
+                        </span>
+                        <span className="text-xs text-cream/50 font-mono">
+                          Total Capacity: {totalSummitCapacity} Seats
+                        </span>
                       </div>
-                    );
-                  })}
+                      <h2 className="font-heading text-2xl text-cream font-bold mt-1">
+                        Committee Allocation Matrix (6 Active Assemblies)
+                      </h2>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setActiveSection("attendance")}
+                        className="px-3.5 py-2 bg-gold text-[#0b0714] border-2 border-black text-xs font-mono font-black uppercase shadow-[2px_2px_0px_0px_#000] cursor-pointer"
+                      >
+                        Open Gate Attendance →
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveSection("scoring")}
+                        className="px-3.5 py-2 bg-[#0b0714] text-gold border-2 border-gold/50 text-xs font-mono font-bold uppercase cursor-pointer"
+                      >
+                        Open Live Chair Scoring →
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {committees.map((c) => {
+                      const commAvail = availability?.committees[c.id];
+                      const taken = commAvail?.taken ?? 0;
+                      const total = commAvail?.total ?? c.maxDelegates;
+                      const available = commAvail?.available ?? total - taken;
+                      const fillPct = total > 0 ? Math.round((taken / total) * 100) : 0;
+                      const isFull = taken >= total;
+
+                      return (
+                        <div
+                          key={c.id}
+                          className="bg-[#0b0714] border-2 border-white/10 p-5 space-y-3 shadow-[3px_3px_0px_0px_#000000] hover:border-gold/50 transition-colors"
+                        >
+                          <div className="flex justify-between items-start">
+                            <div>
+                              <span className="font-heading text-xl text-gold font-bold block">
+                                {c.name}
+                              </span>
+                              <span className="text-xs text-cream/70 font-sans line-clamp-1">
+                                {c.fullName}
+                              </span>
+                            </div>
+                            <span
+                              className={`text-[10px] font-mono px-2 py-0.5 border font-bold ${isFull
+                                  ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
+                                  : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                                }`}
+                            >
+                              {isFull ? "CAP REACHED" : `${available} LEFT`}
+                            </span>
+                          </div>
+
+                          <div className="space-y-1.5 pt-1">
+                            <div className="flex justify-between text-xs font-mono">
+                              <span className="text-cream/50">Seats Claimed:</span>
+                              <span className="text-cream font-bold">
+                                {taken} / {total} ({fillPct}%)
+                              </span>
+                            </div>
+
+                            <div className="h-2 bg-purple-deep border border-white/10 overflow-hidden">
+                              <div
+                                className={`h-full transition-all duration-500 ${isFull ? "bg-rose-500" : "bg-gold"
+                                  }`}
+                                style={{ width: `${Math.min(100, fillPct)}%` }}
+                              />
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[11px] font-mono">
+                            <span className="text-cream/40">
+                              Fee: ₹{currentSummitFee.toLocaleString("en-IN")}
+                              {isChildrensSale ? " (Sale)" : ""}
+                            </span>
+                            <Link
+                              href={`/admin/payments?committee=${c.id}`}
+                              className="text-gold hover:text-gold-light inline-flex items-center gap-1 font-bold"
+                            >
+                              View Allocations <ChevronRight size={12} />
+                            </Link>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
               )}
             </>
           )}
@@ -1135,13 +1129,12 @@ export default function AdminPage() {
                             </td>
                             <td className="py-3 pr-4">
                               <span
-                                className={`inline-block px-2 py-0.5 text-[10px] font-mono font-bold uppercase border ${
-                                  reg.status === "approved"
+                                className={`inline-block px-2 py-0.5 text-[10px] font-mono font-bold uppercase border ${reg.status === "approved"
                                     ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
                                     : reg.status === "rejected"
                                       ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
                                       : "bg-amber-500/15 text-amber-400 border-amber-500/30"
-                                }`}
+                                  }`}
                               >
                                 {reg.status}
                               </span>
@@ -1191,10 +1184,10 @@ export default function AdminPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                 <div>
                   <h2 className="font-heading text-2xl text-cream font-bold">
-                    Issued Winner Certificates ({CERTIFICATES.length})
+                    Issued Summit Certificates ({CERTIFICATES.length})
                   </h2>
                   <p className="text-xs text-cream/55 mt-0.5">
-                    Every winner below can claim via Email OTP at <span className="text-gold font-mono">/certificates</span> or share their public <span className="text-gold font-mono">/verify/[id]</span> link.
+                    Includes all Award Winner &amp; Participation certificates. Every delegate can claim via Email OTP at <span className="text-gold font-mono">/certificates</span> or share their public <span className="text-gold font-mono">/verify/[id]</span> link.
                   </p>
                 </div>
                 <Link
