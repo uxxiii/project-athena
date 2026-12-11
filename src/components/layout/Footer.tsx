@@ -108,6 +108,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/review" className="hover:text-gold hover:underline flex items-center gap-1 transition-colors">
+                    <ArrowRight size={12} className="text-cream/40" /> The Athena Review
+                  </Link>
+                </li>
+                <li>
                   <Link href="/sponsors" className="hover:text-gold hover:underline flex items-center gap-1 transition-colors">
                     <ArrowRight size={12} className="text-cream/40" /> Sponsors & Partners
                   </Link>

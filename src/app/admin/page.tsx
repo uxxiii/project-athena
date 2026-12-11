@@ -33,6 +33,7 @@ import {
   ChevronsUpDown,
   Check,
   Calendar,
+  Feather,
 } from "lucide-react";
 import type { Registration, AvailabilitySnapshot } from "@/lib/types";
 import { committees, getCommitteeById } from "@/data/committees";
@@ -45,6 +46,7 @@ import {
 } from "@/lib/diwali";
 import { AdminScorecardHub } from "@/components/admin/AdminScorecardHub";
 import { AdminCashPrizeHub } from "@/components/admin/AdminCashPrizeHub";
+import { AdminReviewHub } from "@/components/admin/AdminReviewHub";
 import { CERTIFICATES } from "@/data/certificates";
 
 const ADMIN_PASSWORD = "ashweasly";
@@ -56,6 +58,7 @@ type AdminSection =
   | "passcodes"
   | "cash-prizes"
   | "certificates"
+  | "review"
   | "registry"
   | "donations";
 
@@ -355,6 +358,12 @@ export default function AdminPage() {
           badge: String(summitRegs.length),
         },
         {
+          id: "review",
+          label: "The Athena Review",
+          icon: Feather,
+          badge: "Editorial",
+        },
+        {
           id: "donations",
           label: "Donations Log",
           icon: Heart,
@@ -371,6 +380,12 @@ export default function AdminPage() {
           label: "Picnic Registry",
           icon: Users,
           badge: String(picnicRegs.length),
+        },
+        {
+          id: "review",
+          label: "The Athena Review",
+          icon: Feather,
+          badge: "Editorial",
         },
         {
           id: "donations",
@@ -1246,6 +1261,13 @@ export default function AdminPage() {
                 </table>
               </div>
             </div>
+          )}
+
+          {/* ================================================================
+              VIEW 5D: THE ATHENA REVIEW (Editorial Submissions & Spotlight)
+             ================================================================ */}
+          {activeSection === "review" && (
+            <AdminReviewHub adminPassword={ADMIN_PASSWORD} />
           )}
 
           {/* ================================================================

@@ -249,14 +249,15 @@ export async function readRegistrations(
           }
         }
 
-        // Exclude fallback donation, scorecard-system & cash-prize-claims records
+        // Exclude fallback system records (donation, scorecard, cash-prize, athena-review)
         const list = data
           .filter((row: unknown) => {
             const slug = (row as Record<string, unknown>).event_slug;
             return (
               slug !== "donation" &&
               slug !== "scorecard-system" &&
-              slug !== "cash-prize-claims"
+              slug !== "cash-prize-claims" &&
+              slug !== "athena-review"
             );
           })
           .map((row) => {
@@ -285,7 +286,8 @@ export async function readRegistrations(
     (r) =>
       r.eventSlug !== "donation" &&
       r.eventSlug !== "scorecard-system" &&
-      r.eventSlug !== "cash-prize-claims"
+      r.eventSlug !== "cash-prize-claims" &&
+      r.eventSlug !== "athena-review"
   );
 }
 
