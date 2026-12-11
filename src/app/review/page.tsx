@@ -18,7 +18,7 @@ import {
   Flame,
   Calendar,
 } from "lucide-react";
-import { REVIEW_TOPICS } from "@/lib/review-storage";
+import { REVIEW_TOPICS } from "@/lib/review-types";
 
 interface PublicArticle {
   id: string;

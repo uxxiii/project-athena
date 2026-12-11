@@ -14,7 +14,7 @@ import {
   FileText,
   Link2,
 } from "lucide-react";
-import { REVIEW_TOPICS, REVIEW_CONTENT_TYPES } from "@/lib/review-storage";
+import { REVIEW_TOPICS, REVIEW_CONTENT_TYPES } from "@/lib/review-types";
 
 export default function SubmitReviewPage() {
   const [authorName, setAuthorName] = useState("");

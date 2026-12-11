@@ -15,7 +15,7 @@ import {
   ExternalLink,
   X,
 } from "lucide-react";
-import type { ReviewSubmission, ReviewStatus } from "@/lib/review-storage";
+import type { ReviewSubmission, ReviewStatus } from "@/lib/review-types";
 
 interface AdminReviewHubProps {
   adminPassword: string;
