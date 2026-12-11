@@ -109,10 +109,10 @@ export const CERTIFICATES: CertificateRecord[] = [
     "driveFileId": "10Cs4jIIwblBf_mODDbQ4qaAVN15SllEZ"
   },
   {
-    "credentialId": "ATH-2026-SUM-0100",
-    "regId": "ATH-SUMMIT-100",
-    "recipientName": "Khyati Shekhar",
-    "email": "simranshekhar19@gmail.com",
+    "credentialId": "ATH-2026-SUM-0163",
+    "regId": "ATH-SUMMIT-163",
+    "recipientName": "Angel",
+    "email": "diabolus.ish@gmail.com",
     "committeeId": "ip",
     "committeeShort": "IP",
     "committeeName": "IP (International Press)",
@@ -123,14 +123,13 @@ export const CERTIFICATES: CertificateRecord[] = [
     "issueDate": "2026-11-21",
     "issuedBy": "Project Athena",
     "collaborators": "In collaboration with Startup Cell & CIILE at CNLU \u2022 Startly Innovations \u2022 Powered by Eldr Education",
-    "imageUrl": "/certificates/summit-2026/ATH-2026-SUM-0100.jpg",
-    "driveFileId": "1HjFnOjVZ0Wq_jDCtlRgMY7bSzcneijJ1"
+    "imageUrl": "/certificates/summit-2026/ATH-2026-SUM-0163.jpg"
   },
   {
-    "credentialId": "ATH-2026-SUM-0132",
-    "regId": "ATH-SUMMIT-132",
-    "recipientName": "Mugdha Manoj",
-    "email": "kumarianju198197@gmail.com",
+    "credentialId": "ATH-2026-SUM-0100",
+    "regId": "ATH-SUMMIT-100",
+    "recipientName": "Khyati Shekhar",
+    "email": "simranshekhar19@gmail.com",
     "committeeId": "ip",
     "committeeShort": "IP",
     "committeeName": "IP (International Press)",
@@ -141,8 +140,7 @@ export const CERTIFICATES: CertificateRecord[] = [
     "issueDate": "2026-11-21",
     "issuedBy": "Project Athena",
     "collaborators": "In collaboration with Startup Cell & CIILE at CNLU \u2022 Startly Innovations \u2022 Powered by Eldr Education",
-    "imageUrl": "/certificates/summit-2026/ATH-2026-SUM-0132.jpg",
-    "driveFileId": "1bYCZcHsTun0Ltg142kLbu4xXtV4XMfll"
+    "imageUrl": "/certificates/summit-2026/ATH-2026-SUM-0100.jpg"
   },
   {
     "credentialId": "ATH-2026-SUM-0185",
