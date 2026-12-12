@@ -228,6 +228,13 @@ export const events: SummitEvent[] = [
         image: "/Syed Afnan ahmad salik- Head of Campus Ambassadors.jpeg",
         department: "USG",
       },
+      {
+        id: "usg-8",
+        name: "Saanvi Singh",
+        role: "USG Marketing",
+        image: "/Saanvi Singh - USG marketing.jpeg",
+        department: "USG",
+      },
     ],
     registrationOpen: false,
   },
