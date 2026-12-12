@@ -22,7 +22,7 @@ export interface EventTeamMember {
   name: string;
   role: string;
   image?: string;
-  department?: "Secretariat" | "Advisory Board";
+  department?: "Secretariat" | "Advisory Board" | "USG";
   bio?: string;
 }
 

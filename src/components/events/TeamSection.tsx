@@ -3,33 +3,43 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Landmark, Users, Compass, ArrowUpRight } from "lucide-react";
+import { Landmark, Users, Compass, ArrowUpRight, ShieldCheck } from "lucide-react";
 import type { EventTeamMember } from "@/lib/types";
 
 interface TeamSectionProps {
   team: EventTeamMember[];
+  eventLabel?: string;
 }
 
-type FilterCategory = "all" | "secretariat" | "advisory";
+type FilterCategory = "all" | "secretariat" | "advisory" | "usg";
 
-export function TeamSection({ team }: TeamSectionProps) {
+function isAdvisoryMember(m: EventTeamMember): boolean {
+  return m.department === "Advisory Board" || m.role.toLowerCase().includes("advisor");
+}
+
+function isUsgMember(m: EventTeamMember): boolean {
+  return (
+    m.department === "USG" ||
+    m.role.toLowerCase().includes("usg") ||
+    m.role.toLowerCase().includes("campus ambassador")
+  );
+}
+
+function isSecretariatMember(m: EventTeamMember): boolean {
+  return !isAdvisoryMember(m) && !isUsgMember(m);
+}
+
+export function TeamSection({ team, eventLabel = "Athena 2026" }: TeamSectionProps) {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>("all");
 
-  const secretariatCount = team.filter(
-    (m) => m.department === "Secretariat" || !m.role.toLowerCase().includes("advisor")
-  ).length;
-
-  const advisoryCount = team.filter(
-    (m) => m.department === "Advisory Board" || m.role.toLowerCase().includes("advisor")
-  ).length;
+  const secretariatCount = team.filter(isSecretariatMember).length;
+  const advisoryCount = team.filter(isAdvisoryMember).length;
+  const usgCount = team.filter(isUsgMember).length;
 
   const filteredTeam = team.filter((member) => {
-    if (activeFilter === "secretariat") {
-      return member.department === "Secretariat" || !member.role.toLowerCase().includes("advisor");
-    }
-    if (activeFilter === "advisory") {
-      return member.department === "Advisory Board" || member.role.toLowerCase().includes("advisor");
-    }
+    if (activeFilter === "secretariat") return isSecretariatMember(member);
+    if (activeFilter === "advisory") return isAdvisoryMember(member);
+    if (activeFilter === "usg") return isUsgMember(member);
     return true;
   });
 
@@ -60,16 +70,31 @@ export function TeamSection({ team }: TeamSectionProps) {
             Secretariat ({secretariatCount})
           </button>
 
-          <button
-            onClick={() => setActiveFilter("advisory")}
-            className={`px-4 py-2 text-xs font-bold font-mono uppercase tracking-wider transition-all border-2 cursor-pointer ${
-              activeFilter === "advisory"
-                ? "bg-gold text-[#0b0714] border-black shadow-[3px_3px_0px_0px_#000000] -translate-y-0.5"
-                : "text-cream/80 border-transparent hover:text-white hover:border-white/20"
-            }`}
-          >
-            Advisory Board ({advisoryCount})
-          </button>
+          {advisoryCount > 0 && (
+            <button
+              onClick={() => setActiveFilter("advisory")}
+              className={`px-4 py-2 text-xs font-bold font-mono uppercase tracking-wider transition-all border-2 cursor-pointer ${
+                activeFilter === "advisory"
+                  ? "bg-gold text-[#0b0714] border-black shadow-[3px_3px_0px_0px_#000000] -translate-y-0.5"
+                  : "text-cream/80 border-transparent hover:text-white hover:border-white/20"
+              }`}
+            >
+              Advisory Board ({advisoryCount})
+            </button>
+          )}
+
+          {usgCount > 0 && (
+            <button
+              onClick={() => setActiveFilter("usg")}
+              className={`px-4 py-2 text-xs font-bold font-mono uppercase tracking-wider transition-all border-2 cursor-pointer ${
+                activeFilter === "usg"
+                  ? "bg-gold text-[#0b0714] border-black shadow-[3px_3px_0px_0px_#000000] -translate-y-0.5"
+                  : "text-cream/80 border-transparent hover:text-white hover:border-white/20"
+              }`}
+            >
+              USG &amp; Heads ({usgCount})
+            </button>
+          )}
         </div>
       </div>
 
@@ -83,14 +108,14 @@ export function TeamSection({ team }: TeamSectionProps) {
             {filteredTeam.map((member, index) => (
               <motion.div
                 layout
-                key={member.id || member.name}
+                key={member.id || `${member.name}-${member.role}`}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3, delay: index * 0.03 }}
                 className="h-full"
               >
-                <EditorialMemberCard member={member} />
+                <EditorialMemberCard member={member} eventLabel={eventLabel} />
               </motion.div>
             ))}
           </AnimatePresence>
@@ -100,12 +125,18 @@ export function TeamSection({ team }: TeamSectionProps) {
   );
 }
 
-function EditorialMemberCard({ member }: { member: EventTeamMember }) {
-  const isAdvisory =
-    member.department === "Advisory Board" || member.role.toLowerCase().includes("advisor");
+function EditorialMemberCard({
+  member,
+  eventLabel,
+}: {
+  member: EventTeamMember;
+  eventLabel: string;
+}) {
+  const isAdvisory = isAdvisoryMember(member);
+  const isUsg = isUsgMember(member);
 
   return (
-    <div className="bg-[#140b24] border-2 border-white/15 hover:border-gold/60 p-4 sm:p-5 shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:-translate-y-1 transition-all flex flex-col justify-between h-full group">
+    <div className="snow-card bg-[#140b24] border-2 border-white/15 hover:border-gold/60 p-4 sm:p-5 shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:-translate-y-1 transition-all flex flex-col justify-between h-full group">
       <div>
         {/* Portrait Container with Frame */}
         <div className="relative aspect-[3/3.7] w-full border-2 border-white/15 overflow-hidden bg-[#1f1238] mb-4 shadow-[3px_3px_0px_0px_#000000]">
@@ -130,11 +161,19 @@ function EditorialMemberCard({ member }: { member: EventTeamMember }) {
               className={`inline-flex items-center gap-1 px-2 py-0.5 text-[9px] font-mono font-bold tracking-wider uppercase border ${
                 isAdvisory
                   ? "bg-[#0b0714] text-cream/90 border-white/30 shadow-[2px_2px_0px_0px_#000000]"
-                  : "bg-gold text-[#0b0714] border-black shadow-[2px_2px_0px_0px_#000000]"
+                  : isUsg
+                    ? "bg-sky-300 text-[#0b0714] border-black shadow-[2px_2px_0px_0px_#000000]"
+                    : "bg-gold text-[#0b0714] border-black shadow-[2px_2px_0px_0px_#000000]"
               }`}
             >
-              {isAdvisory ? <Compass size={10} /> : <Landmark size={10} />}
-              <span>{isAdvisory ? "Advisory" : "Secretariat"}</span>
+              {isAdvisory ? (
+                <Compass size={10} />
+              ) : isUsg ? (
+                <ShieldCheck size={10} />
+              ) : (
+                <Landmark size={10} />
+              )}
+              <span>{isAdvisory ? "Advisory" : isUsg ? "USG" : "Secretariat"}</span>
             </span>
           </div>
         </div>
@@ -152,7 +191,7 @@ function EditorialMemberCard({ member }: { member: EventTeamMember }) {
 
       {/* Footer Tag */}
       <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-cream/50">
-        <span>Athena 2026</span>
+        <span>{eventLabel}</span>
         <ArrowUpRight size={13} className="text-cream/40 group-hover:text-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
       </div>
     </div>
