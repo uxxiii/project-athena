@@ -35,4 +35,5 @@ export const registrationApiSchema = z.object({
     .optional(),
   foodPreference: z.string().optional(),
   notes: z.string().optional(),
+  termsAccepted: z.boolean().optional(),
 });

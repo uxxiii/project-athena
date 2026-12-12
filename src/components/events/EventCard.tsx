@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, Clock, MapPin, ArrowRight } from "lucide-react";
 import type { SummitEvent } from "@/lib/types";
+import { isMasterclassRegistrationOpen } from "@/lib/pricing";
 
 interface EventCardProps {
   event: SummitEvent;
@@ -11,6 +12,9 @@ interface EventCardProps {
 }
 
 export function EventCard({ event, index = 0 }: EventCardProps) {
+  const isMasterclass = event.slug === "athena-masterclass";
+  const mcOpen = isMasterclass ? isMasterclassRegistrationOpen() : false;
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 25 }}
@@ -25,18 +29,26 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
           <div className="flex items-start justify-between">
             <span
               className={`px-3 py-1 font-mono font-bold text-xs uppercase tracking-wider border shadow-[2px_2px_0px_0px_#000000] ${
-                event.slug === "athena-wsdc"
-                  ? "bg-sky-300 text-[#0b0714] border-black"
-                  : event.registrationOpen
+                isMasterclass
+                  ? mcOpen
                     ? "bg-emerald-400 text-[#0b0714] border-black"
-                    : "bg-rose-500 text-white border-black"
+                    : "bg-gold text-[#0b0714] border-black"
+                  : event.slug === "athena-wsdc"
+                    ? "bg-sky-300 text-[#0b0714] border-black"
+                    : event.registrationOpen
+                      ? "bg-emerald-400 text-[#0b0714] border-black"
+                      : "bg-rose-500 text-white border-black"
               }`}
             >
-              {event.slug === "athena-wsdc"
-                ? "Registrations Open Soon"
-                : event.registrationOpen
+              {isMasterclass
+                ? mcOpen
                   ? "Registration Open"
-                  : "Registration Closed"}
+                  : "Opens 17 Dec"
+                : event.slug === "athena-wsdc"
+                  ? "Registrations Open Soon"
+                  : event.registrationOpen
+                    ? "Registration Open"
+                    : "Registration Closed"}
             </span>
 
             <span className="font-heading text-4xl sm:text-5xl font-black text-white/20 group-hover:text-gold transition-colors">
@@ -85,13 +97,17 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
 
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gold group-hover:text-cream transition-colors pt-1">
             <span>
-              {event.slug === "athena-wsdc"
-                ? "Explore Athena WSDC 2027"
-                : event.slug === "mun-picnic"
-                  ? "View Archive"
-                  : event.registrationOpen
-                    ? "View Details & Register"
-                    : "View Event Details"}
+              {isMasterclass
+                ? mcOpen
+                  ? "View 4-Day Schedule & Register"
+                  : "View Masterclass & Countdown"
+                : event.slug === "athena-wsdc"
+                  ? "Explore Athena WSDC 2027"
+                  : event.slug === "mun-picnic"
+                    ? "View Archive"
+                    : event.registrationOpen
+                      ? "View Details & Register"
+                      : "View Event Details"}
             </span>
             <ArrowRight size={15} className="group-hover:translate-x-1.5 transition-transform" />
           </div>

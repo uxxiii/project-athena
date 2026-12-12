@@ -62,7 +62,7 @@ type AdminSection =
   | "registry"
   | "donations";
 
-type AdminEventId = "athena-wsdc" | "athena-summit" | "mun-picnic";
+type AdminEventId = "athena-masterclass" | "athena-wsdc" | "athena-summit" | "mun-picnic";
 
 const ADMIN_EVENTS: Array<{
   id: AdminEventId;
@@ -71,6 +71,13 @@ const ADMIN_EVENTS: Array<{
   meta: string;
   tag: string;
 }> = [
+    {
+      id: "athena-masterclass",
+      name: "Athena Masterclass",
+      shortLabel: "Masterclass",
+      meta: "4-Day Workshop • Opens 17 Dec",
+      tag: "₹500",
+    },
     {
       id: "athena-wsdc",
       name: "Athena WSDC 2027",
@@ -202,12 +209,17 @@ export default function AdminPage() {
     () => registrations.filter((r) => r.eventSlug === "athena-wsdc"),
     [registrations]
   );
+  const masterclassRegs = useMemo(
+    () => registrations.filter((r) => r.eventSlug === "athena-masterclass"),
+    [registrations]
+  );
 
   const activeRegs = useMemo(() => {
     if (selectedEvent === "athena-summit") return summitRegs;
     if (selectedEvent === "mun-picnic") return picnicRegs;
+    if (selectedEvent === "athena-masterclass") return masterclassRegs;
     return wsdcRegs;
-  }, [selectedEvent, summitRegs, picnicRegs, wsdcRegs]);
+  }, [selectedEvent, summitRegs, picnicRegs, masterclassRegs, wsdcRegs]);
 
   const pendingCount = activeRegs.filter((r) => r.status === "pending").length;
   const approvedCount = activeRegs.filter((r) => r.status === "approved").length;
@@ -225,6 +237,14 @@ export default function AdminPage() {
       return {
         confirmedRevenue: approvedPicnicCount * 100,
         revenueBreakdown: `${approvedPicnicCount} Picnic Passes (₹100 each)`,
+      };
+    }
+
+    if (selectedEvent === "athena-masterclass") {
+      const approvedMcCount = masterclassRegs.filter((r) => r.status === "approved").length;
+      return {
+        confirmedRevenue: approvedMcCount * 500,
+        revenueBreakdown: `${approvedMcCount} Confirmed (₹500 each) • ${masterclassRegs.length} Total Registered`,
       };
     }
 
@@ -396,6 +416,30 @@ export default function AdminPage() {
       ];
     }
 
+    if (selectedEvent === "athena-masterclass") {
+      return [
+        { id: "overview", label: "Overview & KPIs", icon: LayoutDashboard },
+        {
+          id: "registry",
+          label: "Masterclass Registry",
+          icon: Users,
+          badge: String(masterclassRegs.length),
+        },
+        {
+          id: "review",
+          label: "The Athena Review",
+          icon: Feather,
+          badge: "Editorial",
+        },
+        {
+          id: "donations",
+          label: "Donations Log",
+          icon: Heart,
+          badge: String(donations.length),
+        },
+      ];
+    }
+
     return [
       { id: "overview", label: "Overview & KPIs", icon: LayoutDashboard },
       {
@@ -411,7 +455,7 @@ export default function AdminPage() {
         badge: String(donations.length),
       },
     ];
-  }, [selectedEvent, summitRegs.length, picnicRegs.length, wsdcRegs.length, donations.length]);
+  }, [selectedEvent, summitRegs.length, picnicRegs.length, masterclassRegs.length, wsdcRegs.length, donations.length]);
 
   // ============================================================================
   // ADMIN LOGIN GATE (Full-Screen, No Web Navbar)
@@ -842,6 +886,40 @@ export default function AdminPage() {
               </div>
 
               {/* Event-Specific Overview Panel */}
+              {selectedEvent === "athena-masterclass" && (
+                <div className="bg-[#140b24] border-2 border-gold/50 p-6 sm:p-8 shadow-[6px_6px_0px_0px_#000000] space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+                    <div>
+                      <span className="px-2.5 py-0.5 bg-gold text-[#0b0714] border border-black text-[10px] font-mono font-black uppercase tracking-wider">
+                        4-Day Intensive Workshop • Opens 17 Dec 2026
+                      </span>
+                      <h2 className="font-heading text-2xl sm:text-3xl text-cream font-black uppercase mt-2">
+                        Athena Masterclass — <span className="text-gold">₹500 / Delegate</span>
+                      </h2>
+                      <p className="text-xs text-cream/65 mt-1 max-w-2xl">
+                        Registrations collect delegate details &amp; T&amp;C agreement with no upfront QR. Payment links (₹500) can be emailed to registered delegates before Day 1.
+                      </p>
+                    </div>
+                    <div className="flex gap-2">
+                      <Link
+                        href="/events/athena-masterclass"
+                        target="_blank"
+                        className="px-4 py-2.5 bg-[#0b0714] text-gold border-2 border-gold/50 text-xs font-mono font-bold uppercase"
+                      >
+                        Open Event Page ↗
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setActiveSection("registry")}
+                        className="px-4 py-2.5 bg-gold text-[#0b0714] border-2 border-black text-xs font-mono font-black uppercase shadow-[3px_3px_0px_0px_#000] cursor-pointer"
+                      >
+                        View Masterclass Registry ({masterclassRegs.length}) →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {selectedEvent === "athena-wsdc" && (
                 <div className="bg-[#140b24] border-2 border-sky-400/40 p-6 sm:p-8 shadow-[6px_6px_0px_0px_#000000] space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">

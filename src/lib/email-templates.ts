@@ -1069,3 +1069,53 @@ export function generateTrainingSessionEmailHtml(registration: Registration): st
 </html>
   `;
 }
+
+export function generateMasterclassSubmissionEmailHtml(registration: Registration): string {
+  const track = registration.assignedCommittee || "UN / Indian Committee Track";
+  const currentYear = new Date().getFullYear();
+
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athena Masterclass Registration Confirmed</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #0b0714; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #f7f3ec;">
+  <div style="max-width: 600px; margin: 0 auto; padding: 28px 16px;">
+    <div style="background-color: #140b24; border: 2px solid #dfd3b8; padding: 28px;">
+      <p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #dfd3b8; font-weight: 700;">
+        Athena Masterclass • 4-Day MUN &amp; Mock Parliament Intensive
+      </p>
+      <h1 style="margin: 0 0 16px; font-size: 24px; color: #f7f3ec; line-height: 1.25;">
+        Registration Received, ${registration.name}!
+      </h1>
+      <p style="margin: 0 0 16px; font-size: 14px; color: #dfd8cc; line-height: 1.6;">
+        Thank you for registering for the <strong>Athena Masterclass</strong> (4-Day Workshop). Your seat request has been recorded under Registration ID <strong style="color: #dfd3b8;">${registration.id}</strong>.
+      </p>
+
+      <div style="background-color: #0b0714; border: 1px solid rgba(223,211,184,0.3); padding: 16px; margin-bottom: 18px; font-size: 13px; line-height: 1.7;">
+        <div><strong style="color: #dfd3b8;">Registration ID:</strong> ${registration.id}</div>
+        <div><strong style="color: #dfd3b8;">Day 4 Simulation Track:</strong> ${track}</div>
+        <div><strong style="color: #dfd3b8;">Workshop Fee:</strong> ₹500 per delegate</div>
+      </div>
+
+      <div style="background-color: rgba(223,211,184,0.08); border-left: 3px solid #dfd3b8; padding: 14px 16px; margin-bottom: 18px; font-size: 13px; color: #f7f3ec; line-height: 1.6;">
+        <strong style="color: #dfd3b8; display: block; margin-bottom: 4px;">Payment &amp; Next Steps:</strong>
+        No payment was collected right now. As agreed in the Terms &amp; Conditions, the official <strong>₹500 payment link</strong> will be shared directly on this email address (<strong>${registration.email}</strong>) before the Masterclass begins.
+      </div>
+
+      <p style="margin: 0 0 10px; font-size: 12px; color: #b7ab9a; line-height: 1.6;">
+        <strong>Included Perks:</strong> Indian &amp; UN Matter Files &amp; Guides • Mentorship for 1 Upcoming Conference • Cash Prizes &amp; E-Certificates for Day 4 Winners • Individual Report Cards / Mark-Sheets.
+      </p>
+
+      <p style="margin: 18px 0 0; font-size: 12px; color: #9c8f7e; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 12px;">
+        © ${currentYear} Project Athena • Secretariat Helpdesk: <a href="mailto:project.athena03@gmail.com" style="color: #dfd3b8;">project.athena03@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
+  `.trim();
+}

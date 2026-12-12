@@ -304,11 +304,13 @@ function stringToNumericId(str: string): number {
 export function registrationIdToInteger(id: string | number): number {
   if (typeof id === "number" && Number.isInteger(id)) return id;
   const strId = String(id);
-  const match = strId.match(/^ATH-(?:(PICNIC|SUMMIT)|[A-Z0-9]+)-(\d+)$/i);
+  const match = strId.match(/^ATH-(?:(PICNIC|SUMMIT|MC)|[A-Z0-9]+)-(\d+)$/i);
   if (match) {
-    const isPicnic = /picnic/i.test(match[1] || strId);
+    const tag = (match[1] || "").toUpperCase();
     const num = parseInt(match[2], 10);
-    return isPicnic ? 200000 + num : 100000 + num;
+    if (tag === "PICNIC") return 200000 + num;
+    if (tag === "MC") return 300000 + num;
+    return 100000 + num;
   }
   if (/^\d+$/.test(strId)) {
     const n = Number(strId);

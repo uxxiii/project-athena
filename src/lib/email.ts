@@ -7,6 +7,7 @@ import {
   generatePicnicSubmissionEmailHtml,
   generateSummitSubmissionEmailHtml,
   generateTrainingSessionEmailHtml,
+  generateMasterclassSubmissionEmailHtml,
 } from "./email-templates";
 
 export interface EmailResult {
@@ -247,6 +248,43 @@ export async function sendSummitSubmissionEmail(registration: Registration): Pro
       return { success: false, error: json.message ?? "Failed to send email" };
     }
 
+    return { success: true, messageId: json.id };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Network error";
+    return { success: false, error: message };
+  }
+}
+
+export async function sendMasterclassSubmissionEmail(
+  registration: Registration
+): Promise<EmailResult> {
+  const html = generateMasterclassSubmissionEmailHtml(registration);
+  const subject = `Athena Masterclass: Registration Received [${registration.id}] (Payment Link Coming via Email)`;
+  const apiKey = process.env.RESEND_API_KEY;
+
+  if (!apiKey) {
+    console.log(`[EMAIL SIMULATION] Sending Masterclass Receipt to ${registration.email}`);
+    return { success: true, messageId: `simulated-mc-${Date.now()}` };
+  }
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        from: getSenderAddress(),
+        to: [registration.email],
+        subject,
+        html,
+      }),
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      return { success: false, error: json.message ?? "Failed to send email" };
+    }
     return { success: true, messageId: json.id };
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Network error";

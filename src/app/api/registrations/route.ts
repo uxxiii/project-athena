@@ -7,6 +7,7 @@ import { getCommitteeById } from "@/data/committees";
 import { getEventBySlug } from "@/data/events";
 import { generateSequentialRegistrationId } from "@/lib/registration-id";
 import { isRegistrationPausedForChildrensDaySale } from "@/lib/diwali";
+import { isMasterclassRegistrationOpen } from "@/lib/pricing";
 import type { Registration } from "@/lib/types";
 
 export async function POST(request: Request) {
@@ -57,6 +58,52 @@ export async function POST(request: Request) {
         { error: "A registration with this email address already exists for this event." },
         { status: 409 }
       );
+    }
+
+    if (data.eventSlug === "athena-masterclass") {
+      if (!isMasterclassRegistrationOpen()) {
+        return NextResponse.json(
+          { error: "Athena Masterclass registrations open on 17th December 2026." },
+          { status: 403 }
+        );
+      }
+
+      if (data.termsAccepted !== true) {
+        return NextResponse.json(
+          { error: "Please accept the Terms & Conditions regarding the ₹500 fee before submitting." },
+          { status: 400 }
+        );
+      }
+
+      const registration: Registration = {
+        id: generateSequentialRegistrationId(data.eventSlug, existingRegistrations),
+        eventSlug: data.eventSlug,
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+        classYear: data.classYear,
+        institution: data.institution,
+        committeePreferences: data.committeePreferences,
+        munExperience: data.munExperience,
+        reference: data.reference,
+        notes: data.notes,
+        createdAt: new Date().toISOString(),
+        status: "pending",
+        assignedCommittee: data.committeePreferences?.[0] || "UN / Indian Committee Track",
+        assignedPortfolio: "Masterclass Participant",
+        assignedAgenda: "4-Day MUN & Mock Parliament Intensive (₹500 Payment Link via Email)",
+      };
+
+      await addRegistration(registration);
+
+      try {
+        const { sendMasterclassSubmissionEmail } = await import("@/lib/email");
+        await sendMasterclassSubmissionEmail(registration);
+      } catch (emailErr) {
+        console.warn("Failed to send masterclass submission email:", emailErr);
+      }
+
+      return NextResponse.json({ registration }, { status: 201 });
     }
 
     // Specialized flow for MUN Picnic: Training Workshop + Potluck + Games

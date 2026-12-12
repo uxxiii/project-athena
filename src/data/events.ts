@@ -4,6 +4,57 @@ import { isRegistrationLaunched } from "@/lib/pricing";
 
 export const events: SummitEvent[] = [
   {
+    slug: "athena-masterclass",
+    title: "Athena Masterclass",
+    subtitle: "4-Day MUN & Mock Parliament Intensive",
+    date: "Registrations Open 17 December 2026",
+    location: "4-Day Interactive Workshop",
+    price: 500,
+    description:
+      "A 4-day intensive workshop taking you from 0 to 100 in UN & Indian Committees — speeches, POIs, POOs, research, Best Delegate mindset, and a live Day 4 Mock Parliament / UN Committee with real cash prizes & individual report cards.",
+    longDescription:
+      "Athena Masterclass is a structured 4-day training workshop designed to bridge the gap between first-time participants and Best Delegates. Across Days 1 to 3 you master UN & Indian committee procedure, speech-writing, Points of Information, Points of Order, and research. On Day 4, put everything into action in a Mock Parliament or UN Committee of your choice — with cash prizes, e-certificates, mentorship, and personalized report cards.",
+    committees: [],
+    features: [
+      "Day 1: UN / Indian Committee Basics 101 (From 0 to 100)",
+      "Day 2: UN / Indian Committees How To (Write Speeches, Ask POIs, Spot POO, Research)",
+      "Day 3: The Difference Between a Best Delegate and a Regular Delegate",
+      "Day 4: Mock Parliament / UN Committee of Your Choice with Real Prizes & Winners",
+      "Indian & UN Matter Files, Guides, Mentorship & Individual Report Cards",
+    ],
+    team: [
+      {
+        id: "mc-team-1",
+        name: "Devpreeti Mukherji",
+        role: "Founder",
+        image: "/devpreeti.jpeg",
+        department: "Secretariat",
+      },
+      {
+        id: "mc-team-2",
+        name: "Aparna Sharma",
+        role: "President",
+        image: "/aparna-sharma.jpeg",
+        department: "Secretariat",
+      },
+      {
+        id: "mc-team-3",
+        name: "Saanwi Gupta",
+        role: "Secretary General",
+        image: "/Saanwi.jpeg",
+        department: "Secretariat",
+      },
+      {
+        id: "mc-team-4",
+        name: "Anushka Raj",
+        role: "Director General",
+        image: "/Anushka Raj.jpeg",
+        department: "Secretariat",
+      },
+    ],
+    registrationOpen: true,
+  },
+  {
     slug: "athena-wsdc",
     title: "Athena WSDC 2027",
     subtitle: "Think you can hold the floor? Prove it in January.",

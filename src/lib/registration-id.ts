@@ -9,6 +9,8 @@ export function getEventPrefix(eventSlug: string): string {
       return "ATH-PICNIC";
     case "athena-summit":
       return "ATH-SUMMIT";
+    case "athena-masterclass":
+      return "ATH-MC";
     default: {
       const cleanSlug = eventSlug
         .replace(/^athena-?/, "")
