@@ -209,7 +209,7 @@ export const events: SummitEvent[] = [
       },
       {
         id: "usg-5",
-        name: "Uttam",
+        name: "Arya Jaiswal",
         role: "USG Social Media",
         image: "/Uttam - usg social media.jpeg",
         department: "USG",
