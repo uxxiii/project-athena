@@ -6,21 +6,21 @@ export const events: SummitEvent[] = [
   {
     slug: "athena-masterclass",
     title: "Athena Masterclass",
-    subtitle: "4-Day MUN & Mock Parliament Intensive",
-    date: "Registrations Open 17 December 2026",
-    location: "4-Day Interactive Workshop",
+    subtitle: "Delegate Affairs India × Athena MUN • 4 Days. Zero to Best Delegate.",
+    date: "17–20 December 2026",
+    location: "Online • 4-Day Intensive Workshop",
     price: 500,
     description:
-      "A 4-day intensive workshop taking you from 0 to 100 in UN & Indian Committees — speeches, POIs, POOs, research, Best Delegate mindset, and a live Day 4 Mock Parliament / UN Committee with real cash prizes & individual report cards.",
+      "In collaboration with Delegate Affairs India — learn from Oxford & Harvard MUN champions (80+ MUNs per trainer on average) across 4 intensive days (17–20 Dec). Master speeches, POIs, Points of Order, research & compete in a Day 4 Mock Committee with real prizes.",
     longDescription:
-      "Athena Masterclass is a structured 4-day training workshop designed to bridge the gap between first-time participants and Best Delegates. Across Days 1 to 3 you master UN & Indian committee procedure, speech-writing, Points of Information, Points of Order, and research. On Day 4, put everything into action in a Mock Parliament or UN Committee of your choice — with cash prizes, e-certificates, mentorship, and personalized report cards.",
+      "Introducing Athena Masterclass, in collaboration with Delegate Affairs India (DAI) — a 4-day intensive workshop (17–20 December 2026) designed to take you from understanding the basics to mastering the art of being a standout delegate. Learn directly from Oxford & Harvard MUN champions averaging 80+ MUNs per trainer, and walk away with matter files, mentorship, a personal report card, and a shot at Day 4 cash prizes.",
     committees: [],
     features: [
-      "Day 1: UN / Indian Committee Basics 101 (From 0 to 100)",
-      "Day 2: UN / Indian Committees How To (Write Speeches, Ask POIs, Spot POO, Research)",
-      "Day 3: The Difference Between a Best Delegate and a Regular Delegate",
-      "Day 4: Mock Parliament / UN Committee of Your Choice with Real Prizes & Winners",
-      "Indian & UN Matter Files, Guides, Mentorship & Individual Report Cards",
+      "In Collaboration with Delegate Affairs India (DAI) • 17–20 December 2026",
+      "Learn from Oxford & Harvard MUN Champions (80+ MUNs per trainer on average)",
+      "Day 1–3: Basics 101, Speeches, POIs, POOs, Research & Best Delegate Mindset",
+      "Day 4: Final Mock Parliament or UN Committee of Your Choice with Real Prizes",
+      "Matter Files, 1-on-1 Mentorship, E-Certificates & Personalized Report Card",
     ],
     team: [
       {

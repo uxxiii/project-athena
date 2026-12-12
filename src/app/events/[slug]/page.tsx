@@ -33,55 +33,60 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
   if (!event) notFound();
 
-  // Athena Masterclass (4-Day Intensive Workshop — Opens 17 Dec)
+  // Athena Masterclass (DAI x Athena MUN • 17–20 Dec 2026)
   if (event.slug === "athena-masterclass") {
     const days = [
       {
-        day: "DAY 01",
-        title: "UN / Indian Committee Basics 101",
+        day: "01",
+        date: "THU · 17 DEC",
+        title: "UN & Indian Committee Basics",
         subtitle: "From 0 to 100",
         desc: "Master committee flow, Rules of Procedure (ROPs), motions, yield types, and foundational structure across both UN bodies and Indian Parliamentary committees.",
       },
       {
-        day: "DAY 02",
-        title: "UN / Indian Committees How To",
-        subtitle: "Write Speeches, Ask POIs, Spot POO, Research",
-        desc: "Hands-on training on crafting high-impact GSL & Mod speeches, asking sharp Points of Information, spotting Points of Order, and researching like a pro.",
+        day: "02",
+        date: "FRI · 18 DEC",
+        title: "The How-To",
+        subtitle: "Speeches, POIs, Points of Order, Research",
+        desc: "Hands-on training on crafting high-impact speeches, asking sharp Points of Information, spotting Points of Order, and researching like a pro.",
       },
       {
-        day: "DAY 03",
+        day: "03",
+        date: "SAT · 19 DEC",
         title: "Best Delegate vs. Regular Delegate",
-        subtitle: "The Winning Mindset",
-        desc: "Learn what separates an ordinary speaker from a Best Delegate — bloc building, lobbying strategy, crisis handling, diplomacy, and commanding the room.",
+        subtitle: "What separates award winners from the rest",
+        desc: "Learn the winning mindset — bloc building, lobbying strategy, crisis handling, diplomacy, and commanding the committee floor.",
       },
       {
-        day: "DAY 04",
-        title: "Mock Parliament / UN Committee",
-        subtitle: "Your Choice of Committee • Real Prizes & Winners",
-        desc: "Put everything to the test in a live Indian Committee (Mock Parliament) or UN Committee of your choice — competing for real cash prizes, titles & winner awards.",
+        day: "04",
+        date: "SUN · 20 DEC",
+        title: "The Final Committee",
+        subtitle: "Mock Parliament or UN Committee of your choice, with real prizes",
+        desc: "Put everything to the test in a live Mock Parliament or UN Committee of your choice — competing for real cash prizes, titles & winner awards.",
+        highlight: true,
       },
     ];
 
     const perks = [
       {
         icon: BookOpen,
-        title: "Indian & UN Matter Files & Guides",
-        desc: "Curated matter files, ROP cheat-sheets, and comprehensive guides on how to excel at MUNs and Parliamentary simulations.",
+        title: "Indian & UN matter files + MUN guides",
+        desc: "Curated matter files, ROP cheat-sheets, and comprehensive guides on how to excel at MUNs and Youth Parliaments.",
       },
       {
         icon: Users,
-        title: "1-on-1 Conference Mentorship",
-        desc: "Dedicated mentorship for one upcoming conference or mock parliament so you walk into your next committee fully prepared.",
+        title: "Mentorship for your next conference",
+        desc: "Dedicated mentorship for one upcoming conference or Mock Parliament so you walk in ready to win.",
       },
       {
         icon: Trophy,
-        title: "Cash Prizes & E-Certificates",
+        title: "Cash prizes + e-certificates for winners",
         desc: "Real cash prizes and official e-certificates for the Day 4 Mock Parliament and UN Committee winners.",
       },
       {
         icon: FileText,
-        title: "Individual Report Cards / Mark-Sheets",
-        desc: "Personalized feedback report cards and mark-sheets after Day 4 so you understand your exact strengths and weaknesses.",
+        title: "Personal report card",
+        desc: "Your strengths and weaknesses, mapped — individualized mark-sheets and actionable feedback after Day 4.",
       },
     ];
 
@@ -89,49 +94,78 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
       <div className="min-h-screen pt-28 pb-24 px-4 sm:px-6 relative overflow-hidden">
         <ScrollToRegister />
         <div className="mx-auto max-w-6xl space-y-12">
-          {/* Hero Card */}
-          <div className="snow-card bg-[#140b24] border-2 border-gold/60 p-8 sm:p-12 shadow-[8px_8px_0px_0px_#000000]">
+          {/* Hero Card (Cobalt Blue & Neon-Lime DAI x Athena Design Texture) */}
+          <div className="snow-card bg-gradient-to-br from-[#0e225c] via-[#13296b] to-[#0a1742] border-2 border-[#ddf225] p-8 sm:p-12 shadow-[8px_8px_0px_0px_#000000] relative overflow-hidden">
             <div className="flex flex-wrap items-center gap-3 mb-5">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-gold text-[#0b0714] border-2 border-black font-mono text-xs font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
-                4-Day Intensive Workshop
+              <span className="inline-block transform -rotate-1 px-3.5 py-1 bg-[#ddf225] text-[#091438] border-2 border-[#091438] font-mono text-xs font-black uppercase tracking-wider shadow-[3px_3px_0px_0px_#091438]">
+                Delegate Affairs India × Athena MUN
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0b0714] text-gold border border-gold/40 font-mono text-xs font-bold uppercase tracking-wider">
-                <Calendar size={13} /> Registrations Open 17 Dec 2026
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#091438] text-[#ddf225] border border-[#ddf225]/50 font-mono text-xs font-bold uppercase tracking-wider">
+                <Calendar size={13} /> 17–20 December 2026
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-mono text-xs font-bold uppercase tracking-wider">
-                Fee: ₹500 (Pay via Email Link Before Start)
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-400 text-[#0b0714] border-2 border-black font-mono text-xs font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
+                Registrations Open Now • ₹500
               </span>
             </div>
 
-            <h1 className="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-cream leading-[1.05]">
-              Athena <span className="text-gold">Masterclass</span>
+            <h1 className="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-[1.03]">
+              Athena <span className="text-[#ddf225]">Masterclass</span>
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg text-cream/80 max-w-3xl leading-relaxed">
+            <p className="mt-2 font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-sky-200 font-bold">
+              MUN + Youth Parliament Workshop • 4 Days. Zero to Best Delegate.
+            </p>
+
+            <p className="mt-5 text-base sm:text-lg text-sky-100/90 max-w-3xl leading-relaxed">
               {event.longDescription}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <a
                 href="#register"
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-gold text-[#0b0714] border-2 border-black font-extrabold text-sm uppercase tracking-wider shadow-[4px_4px_0px_0px_#000] hover:bg-gold-light transition-all"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#ddf225] text-[#091438] border-2 border-[#091438] font-extrabold text-sm uppercase tracking-wider shadow-[4px_4px_0px_0px_#091438] hover:translate-y-[-2px] transition-all"
               >
-                <span>Register for Masterclass (₹500) →</span>
+                <span>Register Now (₹500) →</span>
               </a>
-              <span className="text-xs font-mono text-cream/60">
+              <span className="text-xs font-mono text-sky-200/80">
                 No QR payment now — ₹500 link emailed before Day 1
               </span>
             </div>
           </div>
 
-          {/* 4-Day Curriculum */}
+          {/* Slide 2: Learn From Champions */}
+          <div className="snow-card bg-[#10245e] border-2 border-sky-300/40 p-7 sm:p-10 shadow-[6px_6px_0px_0px_#000] text-center space-y-6">
+            <div className="inline-block transform -rotate-1 px-5 py-1.5 bg-[#091438] border-2 border-[#ddf225] text-[#ddf225] font-mono text-xs font-black uppercase tracking-widest shadow-[3px_3px_0px_0px_#000]">
+              Learn From Champions
+            </div>
+
+            <div>
+              <div className="inline-block px-8 py-3 rounded-full border-4 border-[#ddf225] bg-[#091438]/60">
+                <span className="font-heading text-5xl sm:text-6xl font-black text-white">80+</span>
+              </div>
+              <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-sky-200 font-bold mt-3">
+                MUNs Per Trainer, On Average
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+              <div className="transform -rotate-1 bg-[#ddf225] text-[#091438] border-2 border-[#091438] py-3.5 px-5 font-heading text-base sm:text-lg font-black uppercase tracking-wide shadow-[4px_4px_0px_0px_#091438]">
+                Oxford MUN Champions
+              </div>
+              <div className="transform rotate-1 bg-[#ddf225] text-[#091438] border-2 border-[#091438] py-3.5 px-5 font-heading text-base sm:text-lg font-black uppercase tracking-wide shadow-[4px_4px_0px_0px_#091438]">
+                Harvard MUN Champions
+              </div>
+            </div>
+          </div>
+
+          {/* Slide 3: The 4 Days */}
           <div className="space-y-6">
             <div className="text-center space-y-2">
-              <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-gold font-bold">
-                Workshop Curriculum
+              <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#ddf225] font-bold">
+                17–20 December 2026
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-black uppercase text-cream">
-                4 Days From <span className="text-gold">0 to Best Delegate</span>
+                The <span className="text-[#ddf225]">4 Days</span>
               </h2>
             </div>
 
@@ -139,31 +173,66 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
               {days.map((d) => (
                 <div
                   key={d.day}
-                  className="snow-card bg-[#140b24] border-2 border-white/15 hover:border-gold/60 p-6 shadow-[4px_4px_0px_0px_#000] space-y-3 transition-all"
+                  className={`snow-card p-6 shadow-[5px_5px_0px_0px_#000] space-y-3 transition-all border-2 ${
+                    d.highlight
+                      ? "bg-[#ddf225] text-[#091438] border-[#091438]"
+                      : "bg-[#140b24] text-cream border-white/15 hover:border-[#ddf225]/70"
+                  }`}
                 >
-                  <span className="inline-block px-2.5 py-1 bg-gold text-[#0b0714] border border-black font-mono text-xs font-black">
-                    {d.day}
-                  </span>
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`font-heading text-3xl font-black ${
+                        d.highlight ? "text-[#091438]" : "text-[#ddf225]"
+                      }`}
+                    >
+                      {d.day}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 font-mono text-[10px] font-black uppercase border ${
+                        d.highlight
+                          ? "bg-[#091438] text-[#ddf225] border-[#091438]"
+                          : "bg-[#0b0714] text-sky-200 border-white/15"
+                      }`}
+                    >
+                      {d.date}
+                    </span>
+                  </div>
                   <div>
-                    <h3 className="font-heading text-lg font-black text-cream uppercase leading-snug">
+                    <h3
+                      className={`font-heading text-lg font-black uppercase leading-snug ${
+                        d.highlight ? "text-[#091438]" : "text-cream"
+                      }`}
+                    >
                       {d.title}
                     </h3>
-                    <p className="text-[11px] font-mono text-gold font-bold mt-1">{d.subtitle}</p>
+                    <p
+                      className={`text-[11px] font-mono font-bold mt-1 ${
+                        d.highlight ? "text-[#0e225c]" : "text-[#ddf225]"
+                      }`}
+                    >
+                      {d.subtitle}
+                    </p>
                   </div>
-                  <p className="text-xs text-cream/70 leading-relaxed">{d.desc}</p>
+                  <p
+                    className={`text-xs leading-relaxed ${
+                      d.highlight ? "text-[#091438]/85 font-medium" : "text-cream/70"
+                    }`}
+                  >
+                    {d.desc}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Perks */}
+          {/* Slide 4: What You Walk Away With */}
           <div className="space-y-6">
             <div className="text-center space-y-2">
-              <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-gold font-bold">
-                What Every Participant Gets
+              <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#ddf225] font-bold">
+                Exclusive Perks
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-black uppercase text-cream">
-                Exclusive <span className="text-gold">Masterclass Perks</span>
+                What You <span className="text-[#ddf225]">Walk Away With</span>
               </h2>
             </div>
 
@@ -173,15 +242,15 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                 return (
                   <div
                     key={perk.title}
-                    className="snow-card bg-[#140b24] border-2 border-gold/35 p-6 shadow-[4px_4px_0px_0px_#000] space-y-3"
+                    className="snow-card bg-[#0e225c] border-2 border-[#091438] p-6 shadow-[5px_5px_0px_0px_#091438] space-y-3"
                   >
-                    <div className="h-11 w-11 bg-gold/15 border border-gold/40 text-gold flex items-center justify-center">
+                    <div className="h-11 w-11 bg-[#091438] border border-[#ddf225]/60 text-[#ddf225] flex items-center justify-center">
                       <Icon size={20} />
                     </div>
-                    <h3 className="font-heading text-lg font-extrabold text-cream uppercase leading-snug">
+                    <h3 className="font-heading text-lg font-extrabold text-white uppercase leading-snug">
                       {perk.title}
                     </h3>
-                    <p className="text-xs text-cream/70 leading-relaxed">{perk.desc}</p>
+                    <p className="text-xs text-sky-100/80 leading-relaxed">{perk.desc}</p>
                   </div>
                 );
               })}

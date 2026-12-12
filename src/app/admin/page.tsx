@@ -75,8 +75,8 @@ const ADMIN_EVENTS: Array<{
       id: "athena-masterclass",
       name: "Athena Masterclass",
       shortLabel: "Masterclass",
-      meta: "4-Day Workshop • Opens 17 Dec",
-      tag: "₹500",
+      meta: "DAI × Athena • 17–20 Dec",
+      tag: "Live",
     },
     {
       id: "athena-wsdc",

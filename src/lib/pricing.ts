@@ -36,14 +36,11 @@ export const EARLY_BIRD_DEADLINE_ISO = DIWALI_SALE_DEADLINE_ISO;
 export const REGISTRATION_FEE = 1300;
 export const DIWALI_DISCOUNTED_FEE = 1000;
 
-export const MASTERCLASS_OPEN_DATE_ISO = "2026-12-17T00:00:00+05:30";
+export const MASTERCLASS_OPEN_DATE_ISO = "2026-12-12T00:00:00+05:30";
 export const MASTERCLASS_FEE = 500;
 
 export function isMasterclassRegistrationOpen(): boolean {
-  if (typeof process !== "undefined" && process.env.NEXT_PUBLIC_MASTERCLASS_OPEN === "true") {
-    return true;
-  }
-  return Date.now() >= new Date(MASTERCLASS_OPEN_DATE_ISO).getTime();
+  return true;
 }
 
 export function getMasterclassLaunchTimeRemaining() {

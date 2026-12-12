@@ -19,6 +19,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { HomeSponsorSection } from "@/components/sponsors/HomeSponsorSection";
 import { HomeReviewSpotlight } from "@/components/review/HomeReviewSpotlight";
+import { HomeMasterclassPromo } from "@/components/masterclass/HomeMasterclassPromo";
 
 function InstagramIcon({ size = 15, className = "" }: { size?: number; className?: string }) {
   return (
@@ -346,6 +347,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+          SECTION 2B — ATHENA MASTERCLASS PROMO (17–20 DEC • DAI x ATHENA)
+         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+      <HomeMasterclassPromo />
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
           SECTION 3 — ATHENA WSDC 2027 SPOTLIGHT (Replaces Summit Committees)

@@ -34,9 +34,9 @@ const EVENTS_ITEMS: DropdownItem[] = [
   {
     href: "/events/athena-masterclass",
     label: "Athena Masterclass",
-    desc: "4-Day MUN & Mock Parliament Workshop • Opens 17 Dec",
+    desc: "DAI × Athena • 17–20 Dec 4-Day Intensive (₹500)",
     icon: Award,
-    badge: "17 Dec",
+    badge: "Live",
   },
   {
     href: "/events/athena-wsdc",
