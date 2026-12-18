@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/auth/admin";
 import { readRegistrations } from "@/lib/storage";
 import { committees, getCommitteeById } from "@/data/committees";
 import {
   readScorecardState,
   writeScorecardState,
-  ADMIN_MASTER_PASSWORD,
   type ScorecardVisibility,
   type ScoreColumn,
 } from "@/lib/scorecard-storage";
@@ -61,10 +61,10 @@ async function getSummitDelegates(): Promise<DelegateRosterItem[]> {
 function isAuthorizedChair(
   committeeId: string,
   passcode: string | undefined,
-  adminPassword: string | undefined,
+  isAdmin: boolean,
   passcodes: Record<string, string>
 ): boolean {
-  if (adminPassword && adminPassword === ADMIN_MASTER_PASSWORD) return true;
+  if (isAdmin) return true;
   if (!passcode) return false;
   const expected = passcodes[committeeId];
   return (
@@ -79,7 +79,7 @@ export async function GET(request: Request) {
     const mode = searchParams.get("mode") || "public";
     const committeeId = (searchParams.get("committeeId") || "").toLowerCase().trim();
     const passcode = searchParams.get("passcode") || undefined;
-    const adminPassword = searchParams.get("adminPassword") || undefined;
+    const isAdmin = isAdminRequest(request);
 
     const [state, delegates] = await Promise.all([
       readScorecardState(),
@@ -87,7 +87,7 @@ export async function GET(request: Request) {
     ]);
 
     if (mode === "admin") {
-      if (adminPassword !== ADMIN_MASTER_PASSWORD) {
+      if (!isAdmin) {
         return NextResponse.json({ error: "Unauthorized admin access" }, { status: 401 });
       }
       return NextResponse.json({
@@ -106,7 +106,7 @@ export async function GET(request: Request) {
       if (!committeeId || !getCommitteeById(committeeId)) {
         return NextResponse.json({ error: "Invalid committee selected" }, { status: 400 });
       }
-      if (!isAuthorizedChair(committeeId, passcode, adminPassword, state.passcodes)) {
+      if (!isAuthorizedChair(committeeId, passcode, isAdmin, state.passcodes)) {
         return NextResponse.json(
           { error: "Invalid committee passcode. Please verify with the Secretariat." },
           { status: 401 }
@@ -302,7 +302,7 @@ export async function POST(request: Request) {
     if (action === "verify_chair") {
       const committeeId = String(body.committeeId || "").toLowerCase().trim();
       const passcode = String(body.passcode || "");
-      const ok = isAuthorizedChair(committeeId, passcode, body.adminPassword, state.passcodes);
+      const ok = isAuthorizedChair(committeeId, passcode, isAdminRequest(request), state.passcodes);
       if (!ok) {
         return NextResponse.json(
           { error: "Invalid passcode for this committee." },
@@ -314,7 +314,7 @@ export async function POST(request: Request) {
 
     if (action === "update_cell") {
       const committeeId = String(body.committeeId || "").toLowerCase().trim();
-      if (!isAuthorizedChair(committeeId, body.passcode, body.adminPassword, state.passcodes)) {
+      if (!isAuthorizedChair(committeeId, body.passcode, isAdminRequest(request), state.passcodes)) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
       }
       const delegateId = String(body.delegateId || "");
@@ -343,7 +343,7 @@ export async function POST(request: Request) {
 
     if (action === "update_delegate_meta") {
       const committeeId = String(body.committeeId || "").toLowerCase().trim();
-      if (!isAuthorizedChair(committeeId, body.passcode, body.adminPassword, state.passcodes)) {
+      if (!isAuthorizedChair(committeeId, body.passcode, isAdminRequest(request), state.passcodes)) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
       }
       const delegateId = String(body.delegateId || "");
@@ -373,7 +373,7 @@ export async function POST(request: Request) {
 
     if (action === "update_columns") {
       const committeeId = String(body.committeeId || "").toLowerCase().trim();
-      if (!isAuthorizedChair(committeeId, body.passcode, body.adminPassword, state.passcodes)) {
+      if (!isAuthorizedChair(committeeId, body.passcode, isAdminRequest(request), state.passcodes)) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
       }
       const day = body.day === "day2" ? "day2" : "day1";
@@ -419,7 +419,7 @@ export async function POST(request: Request) {
     }
 
     // Admin-only actions below
-    if (body.adminPassword !== ADMIN_MASTER_PASSWORD) {
+    if (!isAdminRequest(request)) {
       return NextResponse.json({ error: "Unauthorized admin action" }, { status: 401 });
     }
 

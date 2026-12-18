@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/auth/admin";
 import { readRegistrations } from "@/lib/storage";
 
 export async function GET(request: Request) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");

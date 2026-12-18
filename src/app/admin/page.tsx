@@ -49,8 +49,6 @@ import { AdminCashPrizeHub } from "@/components/admin/AdminCashPrizeHub";
 import { AdminReviewHub } from "@/components/admin/AdminReviewHub";
 import { CERTIFICATES } from "@/data/certificates";
 
-const ADMIN_PASSWORD = "ashweasly";
-
 type AdminSection =
   | "overview"
   | "attendance"
@@ -166,13 +164,34 @@ export default function AdminPage() {
     }
   }, [authenticated, fetchData]);
 
-  const handleLogin = (event: React.FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    fetch("/api/admin/session", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : { authenticated: false }))
+      .then((data) => {
+        if (data.authenticated) setAuthenticated(true);
+        else setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
+
+  const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (password === ADMIN_PASSWORD) {
-      setAuthenticated(true);
-      setLoginError("");
-    } else {
-      setLoginError("Incorrect password. Please try again.");
+    try {
+      const res = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (res.ok) {
+        setAuthenticated(true);
+        setLoginError("");
+        setPassword("");
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setLoginError(data.error || "Incorrect password. Please try again.");
+      }
+    } catch {
+      setLoginError("Network error. Please try again.");
     }
   };
 
@@ -721,6 +740,7 @@ export default function AdminPage() {
         <button
           type="button"
           onClick={() => {
+            fetch("/api/admin/session", { method: "DELETE" }).catch(() => {});
             setAuthenticated(false);
             setPassword("");
           }}
@@ -1266,7 +1286,7 @@ export default function AdminPage() {
               VIEW 5B: CASH PRIZE CLAIMS (Winner UPI Payouts)
              ================================================================ */}
           {activeSection === "cash-prizes" && (
-            <AdminCashPrizeHub adminPassword={ADMIN_PASSWORD} />
+            <AdminCashPrizeHub />
           )}
 
           {/* ================================================================
@@ -1345,7 +1365,7 @@ export default function AdminPage() {
               VIEW 5D: THE ATHENA REVIEW (Editorial Submissions & Spotlight)
              ================================================================ */}
           {activeSection === "review" && (
-            <AdminReviewHub adminPassword={ADMIN_PASSWORD} />
+            <AdminReviewHub />
           )}
 
           {/* ================================================================

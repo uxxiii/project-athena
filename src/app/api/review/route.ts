@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ADMIN_MASTER_PASSWORD } from "@/lib/scorecard-storage";
+import { isAdminRequest } from "@/lib/auth/admin";
 import {
   readReviewStore,
   writeReviewStore,
@@ -56,13 +56,12 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const mode = searchParams.get("mode") || "public";
-    const adminPassword = searchParams.get("adminPassword") || "";
     const slug = searchParams.get("slug") || "";
 
     const store = await readReviewStore();
 
     if (mode === "admin") {
-      if (adminPassword !== ADMIN_MASTER_PASSWORD) {
+      if (!isAdminRequest(request)) {
         return NextResponse.json({ error: "Unauthorized admin access" }, { status: 401 });
       }
       return NextResponse.json({
@@ -116,7 +115,7 @@ export async function POST(request: Request) {
       action === "delete" ||
       action === "notify_author"
     ) {
-      if (body.adminPassword !== ADMIN_MASTER_PASSWORD) {
+      if (!isAdminRequest(request)) {
         return NextResponse.json({ error: "Unauthorized admin access" }, { status: 401 });
       }
 

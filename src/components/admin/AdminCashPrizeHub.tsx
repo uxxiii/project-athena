@@ -19,13 +19,9 @@ import {
 } from "lucide-react";
 import type { CashPrizeClaim } from "@/lib/cash-prize-storage";
 
-interface AdminCashPrizeHubProps {
-  adminPassword: string;
-}
-
 const PRIVATE_FORM_URL = "https://projectathena.site/cash-prize-claim-athena26";
 
-export function AdminCashPrizeHub({ adminPassword }: AdminCashPrizeHubProps) {
+export function AdminCashPrizeHub() {
   const [claims, setClaims] = useState<CashPrizeClaim[]>([]);
   const [loading, setLoading] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -37,7 +33,7 @@ export function AdminCashPrizeHub({ adminPassword }: AdminCashPrizeHubProps) {
     setLoading(true);
     try {
       const res = await fetch(
-        `/api/cash-prize?adminPassword=${encodeURIComponent(adminPassword)}`,
+        "/api/cash-prize",
         { cache: "no-store" }
       );
       if (res.ok) {
@@ -49,7 +45,7 @@ export function AdminCashPrizeHub({ adminPassword }: AdminCashPrizeHubProps) {
     } finally {
       setLoading(false);
     }
-  }, [adminPassword]);
+  }, []);
 
   useEffect(() => {
     fetchClaims();
@@ -76,7 +72,6 @@ export function AdminCashPrizeHub({ adminPassword }: AdminCashPrizeHubProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "update_status",
-          adminPassword,
           id: claim.id,
           status: nextStatus,
         }),
@@ -103,7 +98,6 @@ export function AdminCashPrizeHub({ adminPassword }: AdminCashPrizeHubProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "delete",
-          adminPassword,
           id: claim.id,
         }),
       });

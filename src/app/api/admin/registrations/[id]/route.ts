@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/auth/admin";
 import { updateRegistrationStatus, getRegistrationById } from "@/lib/storage";
 import { sendApprovalEmail, sendRejectionEmail } from "@/lib/email";
 
@@ -7,6 +8,9 @@ interface RouteProps {
 }
 
 export async function GET(request: Request, { params }: RouteProps) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const { id } = await params;
     const registration = await getRegistrationById(id, { includeScreenshots: true });
@@ -29,6 +33,9 @@ export async function GET(request: Request, { params }: RouteProps) {
 }
 
 export async function PATCH(request: Request, { params }: RouteProps) {
+  if (!isAdminRequest(request)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const { id } = await params;
     const body = await request.json();

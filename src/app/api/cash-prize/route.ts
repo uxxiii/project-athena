@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ADMIN_MASTER_PASSWORD } from "@/lib/scorecard-storage";
+import { isAdminRequest } from "@/lib/auth/admin";
 import {
   readCashPrizeStore,
   writeCashPrizeStore,
@@ -10,10 +10,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   try {
-    const { searchParams } = new URL(request.url);
-    const adminPassword = searchParams.get("adminPassword") || "";
-
-    if (adminPassword !== ADMIN_MASTER_PASSWORD) {
+    if (!isAdminRequest(request)) {
       return NextResponse.json({ error: "Unauthorized admin access" }, { status: 401 });
     }
 
@@ -35,12 +32,11 @@ export async function POST(request: Request) {
     const store = await readCashPrizeStore();
 
     if (action === "update_status") {
-      const { adminPassword, id, status } = body as {
-        adminPassword?: string;
+      const { id, status } = body as {
         id?: string;
         status?: "pending" | "paid";
       };
-      if (adminPassword !== ADMIN_MASTER_PASSWORD) {
+      if (!isAdminRequest(request)) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
       }
       if (!id || (status !== "pending" && status !== "paid")) {
@@ -57,8 +53,8 @@ export async function POST(request: Request) {
     }
 
     if (action === "delete") {
-      const { adminPassword, id } = body as { adminPassword?: string; id?: string };
-      if (adminPassword !== ADMIN_MASTER_PASSWORD) {
+      const { id } = body as { id?: string };
+      if (!isAdminRequest(request)) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
       }
       store.claims = store.claims.filter((c) => c.id !== id);

@@ -17,11 +17,7 @@ import {
 } from "lucide-react";
 import type { ReviewSubmission, ReviewStatus } from "@/lib/review-types";
 
-interface AdminReviewHubProps {
-  adminPassword: string;
-}
-
-export function AdminReviewHub({ adminPassword }: AdminReviewHubProps) {
+export function AdminReviewHub() {
   const [submissions, setSubmissions] = useState<ReviewSubmission[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<"all" | ReviewStatus>("all");
@@ -38,7 +34,7 @@ export function AdminReviewHub({ adminPassword }: AdminReviewHubProps) {
     setLoading(true);
     try {
       const res = await fetch(
-        `/api/review?mode=admin&adminPassword=${encodeURIComponent(adminPassword)}`,
+        "/api/review?mode=admin",
         { cache: "no-store" }
       );
       if (res.ok) {
@@ -50,7 +46,7 @@ export function AdminReviewHub({ adminPassword }: AdminReviewHubProps) {
     } finally {
       setLoading(false);
     }
-  }, [adminPassword]);
+  }, []);
 
   useEffect(() => {
     fetchSubmissions();
@@ -62,7 +58,7 @@ export function AdminReviewHub({ adminPassword }: AdminReviewHubProps) {
       const res = await fetch("/api/review", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload, adminPassword }),
+        body: JSON.stringify(payload),
       });
       if (res.ok) {
         const data = await res.json();

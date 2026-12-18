@@ -26,7 +26,6 @@ import type {
   ScoreColumn,
 } from "@/lib/scorecard-storage";
 
-const ADMIN_MASTER_PASSWORD = "ashweasly";
 
 interface DelegateRosterItem {
   id: string;
@@ -96,9 +95,7 @@ export function AdminScorecardHub({
 
     try {
       const res = await fetch(
-        `/api/scorecard?mode=admin&adminPassword=${encodeURIComponent(
-          ADMIN_MASTER_PASSWORD
-        )}`,
+        "/api/scorecard?mode=admin",
         { cache: "no-store" }
       );
       if (!res.ok) return;
@@ -190,7 +187,6 @@ export function AdminScorecardHub({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "update_visibility",
-          adminPassword: ADMIN_MASTER_PASSWORD,
           visibility: newVis,
         }),
       });
@@ -233,7 +229,6 @@ export function AdminScorecardHub({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "update_attendance",
-          adminPassword: ADMIN_MASTER_PASSWORD,
           delegateId,
           day,
           present,
@@ -280,7 +275,6 @@ export function AdminScorecardHub({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "bulk_attendance",
-          adminPassword: ADMIN_MASTER_PASSWORD,
           delegateIds,
           day,
           present,
@@ -331,7 +325,6 @@ export function AdminScorecardHub({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         action: "update_columns",
-        adminPassword: ADMIN_MASTER_PASSWORD,
         committeeId: selectedCommitteeId,
         day,
         section: section === "photographer" ? "photographer" : undefined,
@@ -426,7 +419,6 @@ export function AdminScorecardHub({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "update_cell",
-          adminPassword: ADMIN_MASTER_PASSWORD,
           committeeId: selectedCommitteeId,
           delegateId,
           day: activeDay,
@@ -471,7 +463,6 @@ export function AdminScorecardHub({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "update_delegate_meta",
-          adminPassword: ADMIN_MASTER_PASSWORD,
           committeeId: selectedCommitteeId,
           delegateId,
           [field]: value,
@@ -495,7 +486,6 @@ export function AdminScorecardHub({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         action: "update_passcode",
-        adminPassword: ADMIN_MASTER_PASSWORD,
         committeeId,
         newPasscode: newCode,
       }),

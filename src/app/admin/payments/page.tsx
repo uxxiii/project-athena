@@ -105,6 +105,10 @@ export default function AdminPaymentsPage() {
     try {
       const url = filter === "all" ? "/api/admin/registrations" : `/api/admin/registrations?status=${filter}`;
       const res = await fetch(url);
+      if (res.status === 401) {
+        window.location.href = "/admin";
+        return;
+      }
       if (res.ok) {
         const data = await res.json();
         const regs: Registration[] = data.registrations || [];
