@@ -1,7 +1,7 @@
 // Route-handler helpers for /api/staff/*.
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getMember } from "./db";
+import { getMemberForSession } from "./db";
 import { resolveSessionWith } from "./session";
 import type { StaffMember } from "./types";
 
@@ -16,7 +16,7 @@ export type StaffGuard = { member: StaffMember; response?: undefined } | { membe
 
 export async function requireStaff(request: Request): Promise<StaffGuard> {
   try {
-    const member = await resolveSessionWith(request, getMember);
+    const member = await resolveSessionWith(request, getMemberForSession);
     if (!member) return { response: jsonError("Please sign in.", 401) };
     return { member };
   } catch (error) {

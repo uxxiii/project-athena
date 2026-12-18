@@ -19,6 +19,7 @@ const member = {
   title: "President",
   active: true,
   createdAt: "2026-12-18T00:00:00Z",
+  passcodeHash: "scrypt$aaaa$bbbb",
 };
 
 function req(cookie) {
@@ -58,4 +59,17 @@ test("an admin cookie is not accepted as a staff session", async () => {
   const { createAdminCookie } = await import("../src/lib/auth/admin.ts");
   const adminPair = createAdminCookie().split(";")[0].replace("athena_admin", STAFF_COOKIE);
   assert.equal(await resolveSessionWith(req(adminPair), async () => member), null);
+});
+
+test("resetting the passcode revokes existing sessions", async () => {
+  const pair = createStaffSessionCookie(member).split(";")[0];
+  const afterReset = { ...member, passcodeHash: "scrypt$cccc$dddd" };
+  assert.equal(await resolveSessionWith(req(pair), async () => afterReset), null);
+});
+
+test("resolved member never exposes the passcode hash", async () => {
+  const pair = createStaffSessionCookie(member).split(";")[0];
+  const got = await resolveSessionWith(req(pair), async () => member);
+  assert.equal(got?.id, "m1");
+  assert.equal("passcodeHash" in got, false);
 });

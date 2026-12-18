@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, MessageSquare, Send, Trash2, X } from "lucide-react";
 import { canCreateTaskFor, canDeleteTask, canEditTask } from "@/lib/staff/permissions";
+import { initialEventSlug } from "@/lib/staff/ui-helpers";
 import type { TaskPriority, TaskStatus } from "@/lib/staff/types";
 import {
   EVENT_OPTIONS,
@@ -43,7 +44,7 @@ export function TaskModal({ me, members, task, defaultAssigneeId, onClose, onSav
   const [assigneeId, setAssigneeId] = useState(
     task?.assigneeId ?? defaultAssigneeId ?? assignable[0]?.id ?? ""
   );
-  const [eventSlug, setEventSlug] = useState(task?.eventSlug ?? "athena-wsdc");
+  const [eventSlug, setEventSlug] = useState(initialEventSlug(task));
   const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? "medium");
   const [dueDate, setDueDate] = useState(task?.dueDate ?? "");
   const [status, setStatus] = useState<TaskStatus>(task?.status ?? "todo");
@@ -137,7 +138,7 @@ export function TaskModal({ me, members, task, defaultAssigneeId, onClose, onSav
                 </div>
                 <div>
                   <label className={ui.label} htmlFor="t-event">Event</label>
-                  <select id="t-event" className={ui.input} value={eventSlug ?? ""} onChange={(e) => setEventSlug(e.target.value)}>
+                  <select id="t-event" className={ui.input} value={eventSlug} onChange={(e) => setEventSlug(e.target.value)}>
                     <option value="">General</option>
                     {EVENT_OPTIONS.map((ev) => (
                       <option key={ev.slug} value={ev.slug}>{ev.label}</option>

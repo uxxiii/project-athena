@@ -112,6 +112,17 @@ export async function getMember(id: string): Promise<StaffMember | null> {
   return data ? toMember(data) : null;
 }
 
+/** Member plus passcode hash, for session validation only — never send to clients. */
+export async function getMemberForSession(
+  id: string
+): Promise<(StaffMember & { passcodeHash: string }) | null> {
+  if (!isUuid(id)) return null;
+  const data = check(
+    await db().from("staff_members").select(`${MEMBER_COLS}, passcode_hash`).eq("id", id).maybeSingle()
+  ) as Row | null;
+  return data ? { ...toMember(data), passcodeHash: String(data.passcode_hash) } : null;
+}
+
 export async function listMembers(): Promise<StaffMember[]> {
   const data = check(
     await db().from("staff_members").select(MEMBER_COLS).order("name")
@@ -165,6 +176,16 @@ export async function updateMember(
   const data = check(
     await db().from("staff_members").update(row).eq("id", id).select(MEMBER_COLS).single()
   ) as Row;
+  if (patch.department !== undefined) {
+    // Open work moves with the person so their new head sees it; finished tasks stay as history.
+    check(
+      await db()
+        .from("staff_tasks")
+        .update({ department: patch.department, updated_at: new Date().toISOString() })
+        .eq("assignee_id", id)
+        .neq("status", "done")
+    );
+  }
   return toMember(data);
 }
 
