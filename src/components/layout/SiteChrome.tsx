@@ -9,6 +9,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isStandaloneApp =
     pathname?.startsWith("/admin") ||
+    pathname?.startsWith("/staff") ||
     pathname?.startsWith("/chair-scoring") ||
     pathname?.startsWith("/day2-checkin-cnlu") ||
     pathname?.startsWith("/cash-prize-claim-athena26");
