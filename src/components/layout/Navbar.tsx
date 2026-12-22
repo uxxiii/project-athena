@@ -143,6 +143,16 @@ export function Navbar() {
           {/* Logo & Brand */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <div className="relative flex items-center justify-center">
+              {/* Festive Santa Hat on Logo */}
+              <svg
+                viewBox="0 0 32 24"
+                className="w-7 h-5 absolute -top-3.5 -left-2 -rotate-12 z-10 pointer-events-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]"
+                aria-hidden="true"
+              >
+                <path d="M4,18 L14,2 L26,18 Z" fill="#dc2626" />
+                <rect x="2" y="16" width="26" height="5" rx="2.5" fill="#ffffff" />
+                <circle cx="14" cy="3" r="3" fill="#ffffff" />
+              </svg>
               <Image
                 src="/logo.png"
                 alt="Project Athena"
@@ -353,6 +363,7 @@ export function Navbar() {
             </button>
           </div>
         </nav>
+        <div className="christmas-garland-line w-full" />
 
         {/* Grouped Mobile Drawer */}
         {mobileOpen && (

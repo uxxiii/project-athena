@@ -194,6 +194,9 @@ export default function HomePage() {
                 <span className="px-3 py-1.5 bg-emerald-600/90 text-white border-2 border-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
                   January 2027 · Registrations Open Soon
                 </span>
+                <span className="px-3 py-1.5 bg-rose-600/90 text-white border-2 border-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000] animate-pulse">
+                  Season&apos;s Greetings
+                </span>
               </div>
 
               {/* Bold Outfit Display Headline */}
@@ -298,8 +301,8 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Crisp Sawtooth Border Bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-3 bg-white/10 pointer-events-none neo-sawtooth" />
+        {/* Crisp Candy-Cane Christmas Divider */}
+        <div className="absolute bottom-0 left-0 right-0 christmas-candy-strip pointer-events-none" />
       </section>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

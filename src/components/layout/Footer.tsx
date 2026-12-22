@@ -26,15 +26,21 @@ function InstagramIcon({ size = 15, className = "" }: { size?: number; className
 export function Footer() {
   return (
     <footer className="border-t-2 border-white/10 bg-[#0b0714] text-cream relative overflow-hidden neo-grid-bg">
+      <div className="christmas-candy-strip w-full" />
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 relative z-10">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] xl:grid-cols-[1.3fr_0.9fr] items-start">
           
           {/* Left Column: Brand & Mission */}
           <div className="space-y-6">
-            <div className="inline-block transform -rotate-1">
-              <div className="px-4 py-1.5 bg-gold border-2 border-black text-[#0b0714] font-black text-xs uppercase tracking-wider shadow-[3px_3px_0px_0px_#000000]">
-                Collegiate Diplomacy For All
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-block transform -rotate-1">
+                <div className="px-4 py-1.5 bg-gold border-2 border-black text-[#0b0714] font-black text-xs uppercase tracking-wider shadow-[3px_3px_0px_0px_#000000]">
+                  Collegiate Diplomacy For All
+                </div>
               </div>
+              <span className="px-3 py-1 bg-rose-600/90 text-white border-2 border-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
+                Merry Christmas • Happy Holidays
+              </span>
             </div>
 
             <div className="flex items-center gap-3">
@@ -167,10 +173,10 @@ export function Footer() {
 
               <div className="pt-2">
                 <Link
-                  href="/events/athena-summit#register"
+                  href="/events/athena-wsdc"
                   className="inline-flex items-center justify-center w-full px-4 py-3 bg-gold text-[#0b0714] font-extrabold text-xs uppercase tracking-wider border-2 border-black shadow-[3px_3px_0px_0px_#000000] hover:shadow-[5px_5px_0px_0px_#000000] hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all"
                 >
-                  Join Delegation Registry
+                  Explore Athena WSDC 2027
                 </Link>
               </div>
             </div>
