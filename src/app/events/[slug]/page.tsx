@@ -103,8 +103,8 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#091438] text-[#ddf225] border border-[#ddf225]/50 font-mono text-xs font-bold uppercase tracking-wider">
                 <Calendar size={13} /> 17–20 December 2026
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-400 text-[#0b0714] border-2 border-black font-mono text-xs font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
-                Registrations Open Now • ₹500
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-500 text-white border-2 border-black font-mono text-xs font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
+                Registrations Closed
               </span>
             </div>
 
@@ -122,13 +122,13 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <a
-                href="#register"
+                href="/events/athena-wsdc"
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#ddf225] text-[#091438] border-2 border-[#091438] font-extrabold text-sm uppercase tracking-wider shadow-[4px_4px_0px_0px_#091438] hover:translate-y-[-2px] transition-all"
               >
-                <span>Register Now (₹500) →</span>
+                <span>Upcoming: Athena WSDC 2027 →</span>
               </a>
               <span className="text-xs font-mono text-sky-200/80">
-                No QR payment now — ₹500 link emailed before Day 1
+                Masterclass registrations are now closed • See you in January
               </span>
             </div>
           </div>

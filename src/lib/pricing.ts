@@ -40,7 +40,7 @@ export const MASTERCLASS_OPEN_DATE_ISO = "2026-12-12T00:00:00+05:30";
 export const MASTERCLASS_FEE = 500;
 
 export function isMasterclassRegistrationOpen(): boolean {
-  return true;
+  return false;
 }
 
 export function getMasterclassLaunchTimeRemaining() {

@@ -43,7 +43,7 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
               {isMasterclass
                 ? mcOpen
                   ? "Registration Open"
-                  : "Opens 17 Dec"
+                  : "Registration Closed"
                 : event.slug === "athena-wsdc"
                   ? "Registrations Open Soon"
                   : event.registrationOpen
@@ -100,7 +100,7 @@ export function EventCard({ event, index = 0 }: EventCardProps) {
               {isMasterclass
                 ? mcOpen
                   ? "View 4-Day Schedule & Register"
-                  : "View Masterclass & Countdown"
+                  : "View Masterclass Archive"
                 : event.slug === "athena-wsdc"
                   ? "Explore Athena WSDC 2027"
                   : event.slug === "mun-picnic"

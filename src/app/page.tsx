@@ -19,7 +19,6 @@ import {
 import { Button } from "@/components/ui/Button";
 import { HomeSponsorSection } from "@/components/sponsors/HomeSponsorSection";
 import { HomeReviewSpotlight } from "@/components/review/HomeReviewSpotlight";
-import { HomeMasterclassPromo } from "@/components/masterclass/HomeMasterclassPromo";
 
 function InstagramIcon({ size = 15, className = "" }: { size?: number; className?: string }) {
   return (
@@ -188,26 +187,26 @@ export default function HomePage() {
               {/* Punchy Sticker Badge */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
                 <div className="inline-block transform -rotate-1">
-                  <div className="px-5 py-2 bg-[#ddf225] border-2 border-[#091438] text-[#091438] font-black text-xs sm:text-sm uppercase tracking-wider shadow-[3px_3px_0px_0px_#000000]">
-                    DAI × Athena Masterclass • 17–20 Dec
+                  <div className="px-5 py-2 bg-gold border-2 border-black text-[#0b0714] font-black text-xs sm:text-sm uppercase tracking-wider shadow-[3px_3px_0px_0px_#000000]">
+                    Athena WSDC 2027 • Online
                   </div>
                 </div>
-                <span className="px-3 py-1.5 bg-emerald-400 text-[#0b0714] border-2 border-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
-                  Registrations Open Now · ₹500
+                <span className="px-3 py-1.5 bg-emerald-600/90 text-white border-2 border-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
+                  January 2027 · Registrations Open Soon
                 </span>
               </div>
 
               {/* Bold Outfit Display Headline */}
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.04] text-cream">
-                4 Days. Zero to{" "}
-                <span className="text-[#ddf225] block mt-1">
-                  Best Delegate.
+                Think You Can{" "}
+                <span className="text-gold block mt-1">
+                  Hold The Floor?
                 </span>
               </h1>
 
               {/* Readable, Comfortable Body Sizing */}
               <p className="text-base sm:text-lg lg:text-xl text-cream/80 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-                Join <strong className="text-[#ddf225]">Athena Masterclass</strong> (17–20 Dec) in collaboration with <strong className="text-cream">Delegate Affairs India</strong> — learn from <strong className="text-cream">Oxford &amp; Harvard MUN champions</strong> (80+ MUNs/trainer) and compete on Day 4 for real cash prizes, mentorship &amp; report cards.
+                Prove it in January at <strong className="text-gold">Athena WSDC 2027</strong> — Project Athena&apos;s <strong className="text-cream">100% online World Schools Debating Championship</strong> featuring prepared &amp; impromptu rounds, expert adjudication, and our signature legacy of 100% NGO impact.
               </p>
 
               {/* Grounded Motto */}
@@ -217,16 +216,16 @@ export default function HomePage() {
 
               {/* Tactile Buttons */}
               <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                <Link href="/events/athena-masterclass#register" className="w-full sm:w-auto">
-                  <button className="w-full sm:w-auto px-8 py-4 text-sm sm:text-base font-black uppercase tracking-wider bg-[#ddf225] text-[#091438] border-2 border-black shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Register for Masterclass · ₹500</span>
+                <Link href="/events/athena-wsdc" className="w-full sm:w-auto">
+                  <button className="w-full sm:w-auto px-8 py-4 text-sm sm:text-base font-black uppercase tracking-wider bg-gold text-[#0b0714] border-2 border-black shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Explore Athena WSDC 2027</span>
                     <ArrowRight size={18} />
                   </button>
                 </Link>
 
-                <Link href="/events/athena-wsdc" className="w-full sm:w-auto">
+                <Link href="/events" className="w-full sm:w-auto">
                   <button className="w-full sm:w-auto px-7 py-4 text-sm sm:text-base font-bold uppercase tracking-wider bg-[#140b24] text-gold border-2 border-gold/50 shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:border-gold hover:bg-gold/10 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Athena WSDC 2027 (Jan)</span>
+                    <span>All Events &amp; Archive</span>
                   </button>
                 </Link>
               </div>
@@ -347,11 +346,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          SECTION 2B — ATHENA MASTERCLASS PROMO (17–20 DEC • DAI x ATHENA)
-         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <HomeMasterclassPromo />
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
           SECTION 3 — ATHENA WSDC 2027 SPOTLIGHT (Replaces Summit Committees)

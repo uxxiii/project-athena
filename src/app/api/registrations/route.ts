@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     if (data.eventSlug === "athena-masterclass") {
       if (!isMasterclassRegistrationOpen()) {
         return NextResponse.json(
-          { error: "Athena Masterclass registrations open on 17th December 2026." },
+          { error: "Athena Masterclass registrations are now closed." },
           { status: 403 }
         );
       }

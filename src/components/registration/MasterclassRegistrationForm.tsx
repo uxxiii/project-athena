@@ -127,48 +127,31 @@ export function MasterclassRegistrationForm() {
 
   if (!countdown.isOpen) {
     return (
-      <div className="snow-card bg-[#140b24] border-2 border-gold/60 p-8 sm:p-10 shadow-[8px_8px_0px_0px_#000] text-center space-y-6">
-        <div className="mx-auto h-14 w-14 bg-gold/15 border-2 border-gold text-gold flex items-center justify-center">
+      <div className="snow-card bg-[#140b24] border-2 border-rose-500/50 p-8 sm:p-10 shadow-[8px_8px_0px_0px_#000] text-center space-y-6">
+        <div className="mx-auto h-14 w-14 bg-rose-500/15 border-2 border-rose-400 text-rose-300 flex items-center justify-center">
           <CalendarClock size={26} />
         </div>
 
         <div className="space-y-2">
-          <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-gold font-bold block">
-            Opening Soon • 17 December 2026
+          <span className="inline-block px-3 py-1 bg-rose-500 text-white border-2 border-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
+            Registrations Closed
           </span>
-          <h3 className="font-heading text-3xl sm:text-4xl font-black uppercase text-cream">
-            Registrations Open in
+          <h3 className="font-heading text-3xl sm:text-4xl font-black uppercase text-cream pt-2">
+            Athena Masterclass Has Concluded
           </h3>
+          <p className="text-sm text-cream/75 max-w-lg mx-auto leading-relaxed">
+            Registrations for the <strong className="text-cream">Athena Masterclass (17–20 December 2026)</strong> are now closed. Join us next in January for <strong className="text-gold">Athena WSDC 2027</strong>!
+          </p>
         </div>
 
-        <div className="grid grid-cols-4 gap-3 max-w-md mx-auto">
-          {[
-            { val: countdown.days, label: "Days" },
-            { val: countdown.hours, label: "Hours" },
-            { val: countdown.minutes, label: "Mins" },
-            { val: countdown.seconds, label: "Secs" },
-          ].map((box) => (
-            <div
-              key={box.label}
-              className="bg-[#0b0714] border-2 border-gold/40 py-3 px-2 shadow-[3px_3px_0px_0px_#000]"
-            >
-              <div className="font-heading text-2xl sm:text-3xl font-black text-gold">
-                {String(box.val).padStart(2, "0")}
-              </div>
-              <div className="text-[10px] font-mono uppercase text-cream/60 mt-0.5">
-                {box.label}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="max-w-lg mx-auto bg-[#0b0714] border border-white/15 p-4 text-xs font-mono text-cream/75 leading-relaxed space-y-1">
-          <p>
-            <strong className="text-gold">Fee:</strong> ₹{MASTERCLASS_FEE} per registration (No QR / upfront payment required during registration)
-          </p>
-          <p className="text-cream/60">
-            Payment link will be emailed to registered participants before the Masterclass starts.
-          </p>
+        <div>
+          <a
+            href="/events/athena-wsdc"
+            className="inline-flex items-center gap-2 px-7 py-3.5 bg-gold text-[#0b0714] border-2 border-black font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-[4px_4px_0px_0px_#000] hover:translate-y-[-2px] transition-all"
+          >
+            <span>Explore Athena WSDC 2027</span>
+            <ArrowRight size={16} />
+          </a>
         </div>
       </div>
     );

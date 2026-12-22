@@ -52,7 +52,7 @@ export const events: SummitEvent[] = [
         department: "Secretariat",
       },
     ],
-    registrationOpen: true,
+    registrationOpen: false,
   },
   {
     slug: "athena-wsdc",

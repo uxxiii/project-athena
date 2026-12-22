@@ -32,18 +32,17 @@ interface DropdownItem {
 
 const EVENTS_ITEMS: DropdownItem[] = [
   {
-    href: "/events/athena-masterclass",
-    label: "Athena Masterclass",
-    desc: "DAI × Athena • 17–20 Dec 4-Day Intensive (₹500)",
-    icon: Award,
-    badge: "Live",
-  },
-  {
     href: "/events/athena-wsdc",
     label: "Athena WSDC 2027",
     desc: "Online World Schools Championship • Jan 2027",
     icon: Globe,
-    badge: "Soon",
+    badge: "Upcoming",
+  },
+  {
+    href: "/events/athena-masterclass",
+    label: "Athena Masterclass",
+    desc: "DAI × Athena • 17–20 Dec 4-Day Intensive (Closed)",
+    icon: Award,
   },
   {
     href: "/events",
@@ -332,12 +331,12 @@ export function Navbar() {
 
           {/* Primary CTA & Mobile Trigger */}
           <div className="flex items-center space-x-3 shrink-0">
-            <Link href="/events/athena-masterclass" className="hidden sm:inline-flex">
+            <Link href="/events/athena-wsdc" className="hidden sm:inline-flex">
               <Button
                 size="sm"
                 className="font-extrabold text-xs uppercase px-4 sm:px-5 py-2 shadow-[3px_3px_0px_0px_#000000] hover:shadow-[5px_5px_0px_0px_#000000] flex items-center gap-1.5"
               >
-                <span>Masterclass</span>
+                <span>WSDC 2027</span>
                 <ArrowRight size={14} />
               </Button>
             </Link>
