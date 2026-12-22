@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import {
   CalendarClock,
@@ -145,13 +146,13 @@ export function MasterclassRegistrationForm() {
         </div>
 
         <div>
-          <a
+          <Link
             href="/events/athena-wsdc"
             className="inline-flex items-center gap-2 px-7 py-3.5 bg-gold text-[#0b0714] border-2 border-black font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-[4px_4px_0px_0px_#000] hover:translate-y-[-2px] transition-all"
           >
             <span>Explore Athena WSDC 2027</span>
             <ArrowRight size={16} />
-          </a>
+          </Link>
         </div>
       </div>
     );

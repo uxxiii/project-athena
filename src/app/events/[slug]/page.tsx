@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getEventBySlug } from "@/data/events";
 import { committees } from "@/data/committees";
@@ -121,12 +122,12 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <a
+              <Link
                 href="/events/athena-wsdc"
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#ddf225] text-[#091438] border-2 border-[#091438] font-extrabold text-sm uppercase tracking-wider shadow-[4px_4px_0px_0px_#091438] hover:translate-y-[-2px] transition-all"
               >
                 <span>Upcoming: Athena WSDC 2027 →</span>
-              </a>
+              </Link>
               <span className="text-xs font-mono text-sky-200/80">
                 Masterclass registrations are now closed • See you in January
               </span>
