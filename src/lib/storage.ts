@@ -257,7 +257,8 @@ export async function readRegistrations(
               slug !== "donation" &&
               slug !== "scorecard-system" &&
               slug !== "cash-prize-claims" &&
-              slug !== "athena-review"
+              slug !== "athena-review" &&
+              slug !== "team-cert-emails"
             );
           })
           .map((row) => {
@@ -287,7 +288,8 @@ export async function readRegistrations(
       r.eventSlug !== "donation" &&
       r.eventSlug !== "scorecard-system" &&
       r.eventSlug !== "cash-prize-claims" &&
-      r.eventSlug !== "athena-review"
+      r.eventSlug !== "athena-review" &&
+      r.eventSlug !== "team-cert-emails"
   );
 }
 

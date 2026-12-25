@@ -12,7 +12,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     pathname?.startsWith("/staff") ||
     pathname?.startsWith("/chair-scoring") ||
     pathname?.startsWith("/day2-checkin-cnlu") ||
-    pathname?.startsWith("/cash-prize-claim-athena26");
+    pathname?.startsWith("/cash-prize-claim-athena26") ||
+    pathname?.startsWith("/summit-team-certs-26");
 
   if (isStandaloneApp) {
     return (

@@ -7,6 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   Shield,
+  Mail,
   CreditCard,
   Users,
   CheckCircle2,
@@ -47,6 +48,7 @@ import {
 import { AdminScorecardHub } from "@/components/admin/AdminScorecardHub";
 import { AdminCashPrizeHub } from "@/components/admin/AdminCashPrizeHub";
 import { AdminReviewHub } from "@/components/admin/AdminReviewHub";
+import { AdminTeamCertsHub } from "@/components/admin/AdminTeamCertsHub";
 import { CERTIFICATES } from "@/data/certificates";
 
 type AdminSection =
@@ -56,6 +58,7 @@ type AdminSection =
   | "passcodes"
   | "cash-prizes"
   | "certificates"
+  | "team-certs"
   | "review"
   | "registry"
   | "donations";
@@ -209,7 +212,8 @@ export default function AdminPage() {
         activeSection === "scoring" ||
         activeSection === "passcodes" ||
         activeSection === "cash-prizes" ||
-        activeSection === "certificates")
+        activeSection === "certificates" ||
+        activeSection === "team-certs")
     ) {
       setActiveSection("overview");
     }
@@ -390,6 +394,7 @@ export default function AdminPage() {
         { id: "passcodes", label: "Chair Passcodes", icon: KeyRound },
         { id: "cash-prizes", label: "Cash Prize Claims", icon: Trophy, badge: "UPI" },
         { id: "certificates", label: "Certificates", icon: Shield, badge: String(CERTIFICATES.length) },
+        { id: "team-certs", label: "OC/CA Cert Emails", icon: Mail, badge: "Temp" },
         {
           id: "registry",
           label: "Summit Registry",
@@ -1287,6 +1292,13 @@ export default function AdminPage() {
              ================================================================ */}
           {activeSection === "cash-prizes" && (
             <AdminCashPrizeHub />
+          )}
+
+          {/* ================================================================
+              VIEW 5B2: OC / CA / ORGANISER CERTIFICATE EMAILS
+             ================================================================ */}
+          {activeSection === "team-certs" && (
+            <AdminTeamCertsHub />
           )}
 
           {/* ================================================================
