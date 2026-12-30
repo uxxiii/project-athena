@@ -2,37 +2,71 @@
 
 import { useEffect, useRef } from "react";
 
-interface SnowParticle {
+interface BubbleParticle {
   x: number;
   y: number;
   r: number;
   speedY: number;
-  speedX: number;
-  swing: number;
-  swingSpeed: number;
   phase: number;
+  swingSpeed: number;
   opacity: number;
-  kind: "snowball" | "flake" | "star";
-  rotation: number;
-  rotSpeed: number;
-  color: string;
 }
 
-const LIGHT_COLORS = [
-  { fill: "#ef4444", glow: "rgba(239, 68, 68, 0.9)" }, // Ruby Red
-  { fill: "#22c55e", glow: "rgba(34, 197, 94, 0.9)" }, // Emerald Green
-  { fill: "#facc15", glow: "rgba(250, 204, 21, 0.95)" }, // Warm Gold
-  { fill: "#38bdf8", glow: "rgba(56, 189, 248, 0.9)" }, // Frost Blue
+interface ConfettiParticle {
+  x: number;
+  y: number;
+  size: number;
+  speedY: number;
+  speedX: number;
+  rot: number;
+  rotSpeed: number;
+  color: string;
+  opacity: number;
+  kind: "star" | "ribbon";
+}
+
+interface Rocket {
+  x: number;
+  y: number;
+  targetY: number;
+  vx: number;
+  vy: number;
+  color: string;
+  trail: Array<{ x: number; y: number }>;
+}
+
+interface FireworkSpark {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  alpha: number;
+  decay: number;
+  color: string;
+  twinkle: boolean;
+  trail: Array<{ x: number; y: number }>;
+}
+
+const MARQUEE_COLORS = [
+  { fill: "#dfd3b8", glow: "rgba(223, 211, 184, 0.95)" },
+  { fill: "#facc15", glow: "rgba(250, 204, 21, 0.95)" },
+  { fill: "#f8fafc", glow: "rgba(248, 250, 252, 0.9)" },
+  { fill: "#c084fc", glow: "rgba(192, 132, 252, 0.9)" },
+];
+
+const FIREWORK_PALETTES = [
+  ["#fef08a", "#facc15", "#dfd3b8", "#ffffff"],
+  ["#dfd3b8", "#c084fc", "#e879f9", "#ffffff"],
+  ["#fda4af", "#facc15", "#dfd3b8", "#fef9c3"],
 ];
 
 /**
- * Site-wide Christmas & Winter Theme Overlay:
- * - Scalloped pine garland & twinkling Christmas string lights along the top edge
- * - Gently swaying hanging Christmas ornaments on left & right sides
- * - Subtle Santa's sleigh & reindeer silhouette gliding across the upper sky
- * - Smooth HTML5 canvas with falling snowflakes, glowing snowballs & golden/crimson/emerald starlight
- * - Festive bottom-left Christmas Tree + Gift & bottom-right Santa-hat Snowman on snowdrifts
- * - Respects prefers-reduced-motion and is 100% pointer-events-none
+ * Site-wide New Year 2027 Celebration Overlay:
+ * - Rocket-launched HTML5 Canvas fireworks with glowing motion trails & twinkling glitter
+ * - Rising champagne bubbles + drifting metallic gold/silver starlight & confetti
+ * - 3D beveled metallic star & 2027 medallions, 3D champagne bottle & flutes, 3D 2027 crest
+ * - Listens for `athena:launch-fireworks` custom event for interactive salvo bursts
  */
 export function WinterDecor() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -67,129 +101,232 @@ export function WinterDecor() {
     setSize();
     window.addEventListener("resize", setSize);
 
-    const count = width < 640 ? 58 : 108;
-    const starPalette = ["250, 204, 21", "248, 113, 113", "134, 239, 172", "223, 211, 184"];
-    const particles: SnowParticle[] = Array.from({ length: count }, (_, i) => {
-      const mod = i % 6;
-      const kind: SnowParticle["kind"] =
-        mod === 0 ? "flake" : mod === 3 ? "star" : "snowball";
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r:
-          kind === "flake"
-            ? 3.8 + Math.random() * 4.5
-            : kind === "star"
-              ? 2.8 + Math.random() * 3.6
-              : 1.8 + Math.random() * 4.0,
-        speedY:
-          kind === "flake"
-            ? 0.45 + Math.random() * 0.75
-            : kind === "star"
-              ? 0.35 + Math.random() * 0.55
-              : 0.65 + Math.random() * 1.4,
-        speedX: (Math.random() - 0.5) * 0.35,
-        swing: 0.4 + Math.random() * 1.2,
-        swingSpeed: 0.008 + Math.random() * 0.018,
-        phase: Math.random() * Math.PI * 2,
-        opacity:
-          kind === "flake"
-            ? 0.5 + Math.random() * 0.4
-            : kind === "star"
-              ? 0.45 + Math.random() * 0.45
-              : 0.35 + Math.random() * 0.55,
-        kind,
-        rotation: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.016,
-        color: starPalette[i % starPalette.length],
-      };
-    });
+    const bubbleCount = width < 640 ? 24 : 44;
+    const bubbles: BubbleParticle[] = Array.from({ length: bubbleCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.5 + Math.random() * 3.4,
+      speedY: 0.5 + Math.random() * 0.9,
+      phase: Math.random() * Math.PI * 2,
+      swingSpeed: 0.015 + Math.random() * 0.02,
+      opacity: 0.25 + Math.random() * 0.45,
+    }));
 
-    const drawSnowflake = (p: SnowParticle) => {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation);
-      ctx.strokeStyle = `rgba(235, 246, 255, ${p.opacity})`;
-      ctx.lineWidth = 1.1;
-      ctx.lineCap = "round";
+    const confettiCount = width < 640 ? 26 : 48;
+    const confettiColors = ["#dfd3b8", "#facc15", "#f8fafc", "#c084fc", "#fda4af"];
+    const confetti: ConfettiParticle[] = Array.from({ length: confettiCount }, (_, i) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: 3 + Math.random() * 3.6,
+      speedY: 0.35 + Math.random() * 0.65,
+      speedX: (Math.random() - 0.5) * 0.35,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.03,
+      color: confettiColors[i % confettiColors.length],
+      opacity: 0.35 + Math.random() * 0.45,
+      kind: i % 3 === 0 ? "star" : "ribbon",
+    }));
 
-      for (let arm = 0; arm < 6; arm++) {
-        ctx.rotate(Math.PI / 3);
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -p.r);
-        ctx.moveTo(0, -p.r * 0.55);
-        ctx.lineTo(p.r * 0.28, -p.r * 0.78);
-        ctx.moveTo(0, -p.r * 0.55);
-        ctx.lineTo(-p.r * 0.28, -p.r * 0.78);
-        ctx.stroke();
+    const rockets: Rocket[] = [];
+    const sparks: FireworkSpark[] = [];
+
+    const explode = (cx: number, cy: number, count = 56) => {
+      if (sparks.length > 420) return;
+      const palette =
+        FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
+      // Outer chrysanthemum ring + inner glitter ring
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+        const isInner = i % 3 === 0;
+        const speed = isInner ? 1.2 + Math.random() * 2.0 : 2.6 + Math.random() * 3.6;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: isInner ? 1.4 + Math.random() * 1.4 : 1.8 + Math.random() * 2.0,
+          alpha: 1,
+          decay: isInner ? 0.014 + Math.random() * 0.01 : 0.01 + Math.random() * 0.01,
+          color: palette[i % palette.length],
+          twinkle: isInner || Math.random() > 0.55,
+          trail: [],
+        });
       }
-      ctx.restore();
     };
 
-    const drawChristmasStar = (p: SnowParticle) => {
-      const pulse = 0.7 + 0.3 * Math.sin(p.phase * 2.2);
+    const launchRocket = (targetX?: number, targetY?: number) => {
+      const startX = targetX ? targetX + (Math.random() - 0.5) * 60 : width * (0.15 + Math.random() * 0.7);
+      const destY = targetY ?? height * (0.12 + Math.random() * 0.3);
+      const palette = FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
+      rockets.push({
+        x: startX,
+        y: height + 10,
+        targetY: destY,
+        vx: targetX ? (targetX - startX) * 0.025 : (Math.random() - 0.5) * 1.2,
+        vy: -(8.5 + Math.random() * 3.5),
+        color: palette[0],
+        trail: [],
+      });
+    };
+
+    // Opening 2-rocket celebration + ambient interval
+    const t1 = window.setTimeout(() => launchRocket(width * 0.28, height * 0.22), 350);
+    const t2 = window.setTimeout(() => launchRocket(width * 0.74, height * 0.2), 750);
+    const interval = window.setInterval(() => {
+      launchRocket();
+    }, 3200);
+
+    const handleSalvo = () => {
+      [0.2, 0.38, 0.52, 0.68, 0.82].forEach((pos, idx) => {
+        window.setTimeout(() => {
+          launchRocket(width * pos, height * (0.14 + (idx % 2) * 0.12));
+        }, idx * 180);
+      });
+    };
+    window.addEventListener("athena:launch-fireworks", handleSalvo);
+
+    const handleClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest("a, button, input, select, textarea, iframe")) {
+        return;
+      }
+      launchRocket(e.clientX, Math.min(e.clientY, height * 0.65));
+    };
+    window.addEventListener("click", handleClick);
+
+    const drawStar = (x: number, y: number, r: number, rot: number, color: string, alpha: number) => {
       ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation);
-      ctx.fillStyle = `rgba(${p.color}, ${p.opacity * pulse})`;
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = color;
       ctx.beginPath();
-      const spikes = 4;
-      const outer = p.r * 1.45;
-      const inner = p.r * 0.45;
-      for (let i = 0; i < spikes * 2; i++) {
-        const radius = i % 2 === 0 ? outer : inner;
-        const angle = (i * Math.PI) / spikes;
-        if (i === 0) ctx.moveTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
-        else ctx.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r * 1.4 : r * 0.42;
+        const a = (i * Math.PI) / 4;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
       }
       ctx.closePath();
       ctx.fill();
       ctx.restore();
     };
 
-    const drawSnowball = (p: SnowParticle) => {
-      const grad = ctx.createRadialGradient(
-        p.x - p.r * 0.25,
-        p.y - p.r * 0.25,
-        p.r * 0.1,
-        p.x,
-        p.y,
-        p.r
-      );
-      grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, p.opacity + 0.15)})`);
-      grad.addColorStop(0.65, `rgba(219, 238, 255, ${p.opacity * 0.85})`);
-      grad.addColorStop(1, "rgba(186, 230, 253, 0)");
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
-    };
-
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      for (const p of particles) {
-        p.phase += p.swingSpeed;
-        p.y += p.speedY;
-        p.x += p.speedX + Math.sin(p.phase) * p.swing * 0.35;
-        p.rotation += p.rotSpeed;
-
-        if (p.y > height + 12) {
-          p.y = -12;
-          p.x = Math.random() * width;
+      // Rising champagne bubbles
+      for (const b of bubbles) {
+        b.phase += b.swingSpeed;
+        b.y -= b.speedY;
+        b.x += Math.sin(b.phase) * 0.35;
+        if (b.y < -10) {
+          b.y = height + 10;
+          b.x = Math.random() * width;
         }
-        if (p.x > width + 12) p.x = -12;
-        if (p.x < -12) p.x = width + 12;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(223, 211, 184, ${b.opacity})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = `rgba(254, 249, 195, ${b.opacity * 0.35})`;
+        ctx.fill();
+        ctx.restore();
+      }
 
-        if (p.kind === "flake") {
-          drawSnowflake(p);
-        } else if (p.kind === "star") {
-          drawChristmasStar(p);
+      // Drifting gold & starlight confetti
+      for (const c of confetti) {
+        c.y += c.speedY;
+        c.x += c.speedX;
+        c.rot += c.rotSpeed;
+        if (c.y > height + 12) {
+          c.y = -12;
+          c.x = Math.random() * width;
+        }
+        if (c.x > width + 12) c.x = -12;
+        if (c.x < -12) c.x = width + 12;
+
+        if (c.kind === "star") {
+          drawStar(c.x, c.y, c.size, c.rot, c.color, c.opacity);
         } else {
-          drawSnowball(p);
+          ctx.save();
+          ctx.globalAlpha = c.opacity;
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.size / 2, -c.size * 0.3, c.size, c.size * 0.6);
+          ctx.restore();
         }
+      }
+
+      // Rising firework rockets with trails
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 8) r.trail.shift();
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.12;
+
+        for (let t = 0; t < r.trail.length; t++) {
+          const pt = r.trail[t];
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(254, 240, 138, ${(t + 1) / r.trail.length * 0.6})`;
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = r.color;
+        ctx.fill();
+
+        if (r.y <= r.targetY || r.vy >= -1.2) {
+          explode(r.x, r.y, width < 640 ? 38 : 58);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Firework sparks with glowing trails & glitter
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.trail.push({ x: s.x, y: s.y });
+        if (s.trail.length > 6) s.trail.shift();
+
+        s.vx *= 0.968;
+        s.vy = s.vy * 0.968 + 0.042;
+        s.x += s.vx;
+        s.y += s.vy;
+        s.alpha -= s.decay;
+
+        if (s.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        const flicker = s.twinkle ? 0.55 + 0.45 * Math.sin(s.alpha * 38) : 1;
+        ctx.save();
+        if (s.trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(s.trail[0].x, s.trail[0].y);
+          for (let t = 1; t < s.trail.length; t++) {
+            ctx.lineTo(s.trail[t].x, s.trail[t].y);
+          }
+          ctx.strokeStyle = s.color;
+          ctx.globalAlpha = s.alpha * 0.45 * flicker;
+          ctx.lineWidth = s.size * 0.85;
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = s.alpha * flicker;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.shadowColor = s.color;
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.restore();
       }
 
       animId = window.requestAnimationFrame(render);
@@ -199,7 +336,12 @@ export function WinterDecor() {
 
     return () => {
       window.cancelAnimationFrame(animId);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearInterval(interval);
       window.removeEventListener("resize", setSize);
+      window.removeEventListener("click", handleClick);
+      window.removeEventListener("athena:launch-fireworks", handleSalvo);
     };
   }, []);
 
@@ -210,65 +352,38 @@ export function WinterDecor() {
       className="pointer-events-none fixed inset-0 z-40 overflow-hidden select-none"
       aria-hidden="true"
     >
-      {/* Falling Snowflakes, Snowballs & Christmas Starlight Canvas */}
+      {/* Fireworks, Champagne Bubbles & Gold Confetti Canvas */}
       <canvas ref={canvasRef} className="block w-full h-full" />
 
-      {/* Gliding Santa Sleigh Silhouette across upper sky */}
-      <div className="fixed top-24 left-0 w-44 sm:w-56 opacity-20 christmas-sleigh-glide">
-        <svg viewBox="0 0 220 56" className="w-full h-auto fill-gold">
-          {/* Reindeer 1 */}
-          <path d="M178,30 C182,25 188,25 192,28 L196,20 L199,20 L197,26 L204,24 L206,27 L198,32 L198,42 L194,42 L194,35 L184,35 L184,42 L180,42 Z" />
-          <circle cx="206" cy="25" r="2" fill="#ef4444" />
-          {/* Reindeer 2 */}
-          <path d="M138,32 C142,27 148,27 152,30 L156,22 L159,22 L157,28 L164,26 L166,29 L158,34 L158,44 L154,44 L154,37 L144,37 L144,44 L140,44 Z" />
-          {/* Reins */}
-          <path d="M110,33 Q145,38 182,31" stroke="#dfd3b8" strokeWidth="1" fill="none" />
-          {/* Sleigh & Santa */}
-          <path d="M62,36 C68,44 102,44 114,34 L118,30 L108,30 L104,36 L74,36 L70,28 L60,28 Z" />
-          <path d="M60,44 L114,44 C120,44 124,40 124,36" stroke="#dfd3b8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-          <circle cx="86" cy="24" r="5" />
-          <path d="M78,34 C78,27 94,27 94,34 Z" />
-          <polygon points="82,20 90,20 86,12" fill="#ef4444" />
-        </svg>
-      </div>
-
-      {/* Top Scalloped Pine Garland & Twinkling Christmas String Lights */}
-      <div className="fixed top-0 left-0 right-0 h-10 overflow-hidden">
+      {/* Top Champagne-Gold Marquee String Lights */}
+      <div className="fixed top-0 left-0 right-0 h-9 overflow-hidden">
         <svg
-          viewBox="0 0 1200 26"
+          viewBox="0 0 1200 22"
           preserveAspectRatio="none"
-          className="w-full h-5 opacity-75"
+          className="w-full h-4 opacity-60"
         >
           <path
-            d="M0,2 Q75,20 150,2 T300,2 T450,2 T600,2 T750,2 T900,2 T1050,2 T1200,2"
+            d="M0,2 Q75,18 150,2 T300,2 T450,2 T600,2 T750,2 T900,2 T1050,2 T1200,2"
             fill="none"
-            stroke="#166534"
-            strokeWidth="5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M0,2 Q75,20 150,2 T300,2 T450,2 T600,2 T750,2 T900,2 T1050,2 T1200,2"
-            fill="none"
-            stroke="#22c55e"
-            strokeWidth="1.5"
-            strokeDasharray="6 8"
+            stroke="#dfd3b8"
+            strokeWidth="1.8"
           />
         </svg>
-        <div className="flex items-start justify-between px-2 sm:px-5 -mt-4">
+        <div className="flex items-start justify-between px-2 sm:px-5 -mt-3">
           {bulbs.map((idx) => {
-            const c = LIGHT_COLORS[idx % LIGHT_COLORS.length];
-            const delay = `${(idx % 4) * 0.4}s`;
+            const c = MARQUEE_COLORS[idx % MARQUEE_COLORS.length];
+            const delay = `${(idx % 4) * 0.42}s`;
             return (
               <div
                 key={idx}
                 className={`flex flex-col items-center ${idx % 2 === 1 ? "hidden sm:flex" : "flex"}`}
               >
-                <div className="w-[4px] h-[5px] bg-emerald-950 border border-emerald-700/70 rounded-t-xs" />
+                <div className="w-[3px] h-[4px] bg-[#dfd3b8]/70" />
                 <div
-                  className="w-2.5 h-3.5 rounded-full christmas-bulb"
+                  className="w-2 h-2.5 rounded-full newyear-twinkle"
                   style={{
                     backgroundColor: c.fill,
-                    boxShadow: `0 0 11px 2px ${c.glow}`,
+                    boxShadow: `0 0 10px 2px ${c.glow}`,
                     animationDelay: delay,
                   }}
                 />
@@ -278,107 +393,91 @@ export function WinterDecor() {
         </div>
       </div>
 
-      {/* Hanging Swaying Christmas Ornaments (Desktop Sides) */}
-      <div className="hidden lg:block fixed top-0 left-5 w-10 origin-top christmas-ornament-sway">
-        <svg viewBox="0 0 40 96" className="w-full h-auto drop-shadow-[0_4px_10px_rgba(239,68,68,0.4)]">
-          <line x1="20" y1="0" x2="20" y2="48" stroke="#dfd3b8" strokeWidth="1.5" />
-          <rect x="15" y="45" width="10" height="6" rx="1" fill="#facc15" />
-          <circle cx="20" cy="68" r="16" fill="url(#ornamentRed)" />
-          <path d="M10,66 Q20,73 30,66" stroke="#facc15" strokeWidth="2" fill="none" />
-          <circle cx="15" cy="61" r="3" fill="#ffffff" opacity="0.45" />
+      {/* Hanging 3D Faceted Starlight & 2027 Metallic Medallions (Desktop Sides) */}
+      <div className="hidden lg:block fixed top-0 left-5 w-11 origin-top newyear-ornament-sway">
+        <svg viewBox="0 0 44 102" className="w-full h-auto drop-shadow-[0_6px_14px_rgba(250,204,21,0.4)]">
           <defs>
-            <radialGradient id="ornamentRed" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#f87171" />
-              <stop offset="60%" stopColor="#dc2626" />
-              <stop offset="100%" stopColor="#7f1d1d" />
-            </radialGradient>
+            <linearGradient id="starFacetA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#fef9c3" />
+              <stop offset="100%" stopColor="#dfd3b8" />
+            </linearGradient>
+            <linearGradient id="starFacetB" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#ca8a04" />
+              <stop offset="100%" stopColor="#713f12" />
+            </linearGradient>
           </defs>
+          <line x1="22" y1="0" x2="22" y2="46" stroke="#dfd3b8" strokeWidth="1.2" />
+          <g className="origin-[22px_62px] newyear-3d-spin">
+            <polygon points="22,44 26,58 22,62" fill="url(#starFacetA)" />
+            <polygon points="22,44 18,58 22,62" fill="url(#starFacetB)" />
+            <polygon points="40,62 26,58 22,62" fill="url(#starFacetA)" />
+            <polygon points="40,62 26,66 22,62" fill="url(#starFacetB)" />
+            <polygon points="22,80 26,66 22,62" fill="url(#starFacetB)" />
+            <polygon points="22,80 18,66 22,62" fill="url(#starFacetA)" />
+            <polygon points="4,62 18,58 22,62" fill="url(#starFacetA)" />
+            <polygon points="4,62 18,66 22,62" fill="url(#starFacetB)" />
+            <circle cx="22" cy="62" r="3" fill="#fef08a" />
+          </g>
         </svg>
       </div>
 
-      <div className="hidden lg:block fixed top-0 right-5 w-10 origin-top christmas-ornament-sway-delay">
-        <svg viewBox="0 0 40 108" className="w-full h-auto drop-shadow-[0_4px_10px_rgba(34,197,94,0.4)]">
-          <line x1="20" y1="0" x2="20" y2="58" stroke="#dfd3b8" strokeWidth="1.5" />
-          <rect x="15" y="55" width="10" height="6" rx="1" fill="#facc15" />
-          <circle cx="20" cy="78" r="16" fill="url(#ornamentGreen)" />
-          <path d="M10,76 Q20,83 30,76" stroke="#facc15" strokeWidth="2" fill="none" />
-          <circle cx="15" cy="71" r="3" fill="#ffffff" opacity="0.45" />
+      <div className="hidden lg:block fixed top-0 right-5 w-12 origin-top newyear-ornament-sway-delay">
+        <svg viewBox="0 0 48 112" className="w-full h-auto drop-shadow-[0_6px_14px_rgba(223,211,184,0.45)]">
           <defs>
-            <radialGradient id="ornamentGreen" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#4ade80" />
-              <stop offset="60%" stopColor="#16a34a" />
-              <stop offset="100%" stopColor="#14532d" />
-            </radialGradient>
+            <linearGradient id="coinRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#fef08a" />
+              <stop offset="45%" stopColor="#dfd3b8" />
+              <stop offset="100%" stopColor="#92400e" />
+            </linearGradient>
           </defs>
+          <line x1="24" y1="0" x2="24" y2="54" stroke="#dfd3b8" strokeWidth="1.2" />
+          <g className="origin-[24px_74px] newyear-3d-spin">
+            <circle cx="24" cy="74" r="17" fill="#140b24" stroke="url(#coinRim)" strokeWidth="3" />
+            <circle cx="24" cy="74" r="13" fill="none" stroke="#facc15" strokeWidth="0.8" strokeDasharray="2 2" />
+            <text
+              x="24"
+              y="77.5"
+              textAnchor="middle"
+              fill="#fef08a"
+              fontSize="9"
+              fontWeight="900"
+              fontFamily="monospace"
+            >
+              2027
+            </text>
+          </g>
         </svg>
       </div>
 
-      {/* Bottom-Left Snowdrift + Christmas Tree & Gift Box */}
+      {/* Bottom-Right 3D Extruded 2027 Starburst Crest */}
       <svg
-        viewBox="0 0 260 110"
-        className="fixed bottom-0 left-0 w-36 sm:w-56 h-auto opacity-90 drop-shadow-[0_-2px_10px_rgba(186,230,253,0.3)]"
+        viewBox="0 0 190 120"
+        className="fixed bottom-0 right-0 w-32 sm:w-48 h-auto opacity-90 drop-shadow-[0_6px_18px_rgba(250,204,21,0.35)] newyear-3d-float"
       >
-        <path
-          d="M0,110 L0,60 C30,56 52,70 82,80 C112,90 140,84 176,94 C206,102 236,102 260,110 Z"
-          fill="url(#snowDriftLeft)"
-        />
-        <rect x="33" y="70" width="8" height="14" fill="#78350f" />
-        <polygon points="37,16 14,48 60,48" fill="#15803d" />
-        <polygon points="37,30 10,62 64,62" fill="#166534" />
-        <polygon points="37,44 6,75 68,75" fill="#14532d" />
-        <polygon
-          points="37,7 39,13 45,13 40,17 42,23 37,19 32,23 34,17 29,13 35,13"
-          fill="#facc15"
-          className="christmas-bulb"
-        />
-        <circle cx="32" cy="40" r="2.6" fill="#ef4444" className="christmas-bulb" />
-        <circle cx="44" cy="46" r="2.6" fill="#facc15" className="christmas-bulb" />
-        <circle cx="25" cy="57" r="2.8" fill="#38bdf8" className="christmas-bulb" />
-        <circle cx="47" cy="60" r="2.8" fill="#ef4444" className="christmas-bulb" />
-        <circle cx="36" cy="68" r="2.8" fill="#facc15" className="christmas-bulb" />
-        <rect x="64" y="72" width="18" height="16" rx="1.5" fill="#dc2626" />
-        <rect x="71" y="72" width="4" height="16" fill="#facc15" />
-        <rect x="64" y="78" width="18" height="3.5" fill="#facc15" />
-        <circle cx="16" cy="88" r="7" fill="#f8fafc" opacity="0.95" />
-        <circle cx="95" cy="94" r="5" fill="#e0f2fe" opacity="0.9" />
-        <defs>
-          <linearGradient id="snowDriftLeft" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#bae6fd" stopOpacity="0.72" />
-          </linearGradient>
-        </defs>
-      </svg>
-
-      {/* Bottom-Right Snowdrift + Santa-Hat Snowman & Holly */}
-      <svg
-        viewBox="0 0 260 110"
-        className="fixed bottom-0 right-0 w-36 sm:w-56 h-auto opacity-90 drop-shadow-[0_-2px_10px_rgba(186,230,253,0.3)]"
-      >
-        <path
-          d="M260,110 L260,58 C228,56 205,72 176,80 C146,88 116,84 84,94 C52,103 24,102 0,110 Z"
-          fill="url(#snowDriftRight)"
-        />
-        <circle cx="216" cy="76" r="14" fill="#f8fafc" />
-        <circle cx="216" cy="56" r="10" fill="#ffffff" />
-        <rect x="206" y="63" width="20" height="4.5" rx="2" fill="#dc2626" />
-        <rect x="220" y="65" width="4" height="10" rx="1.5" fill="#dc2626" />
-        <circle cx="212.5" cy="54" r="1.4" fill="#0f172a" />
-        <circle cx="219.5" cy="54" r="1.4" fill="#0f172a" />
-        <polygon points="216,56 224,57.5 216,59" fill="#f97316" />
-        <polygon points="207,48 225,48 219,33" fill="#dc2626" />
-        <rect x="205" y="46.5" width="22" height="4" rx="2" fill="#ffffff" />
-        <circle cx="219" cy="32.5" r="3" fill="#ffffff" />
-        <rect x="180" y="75" width="17" height="14" rx="1.5" fill="#16a34a" />
-        <rect x="186.5" y="75" width="3.5" height="14" fill="#fef08a" />
-        <rect x="180" y="80" width="17" height="3" fill="#fef08a" />
-        <circle cx="242" cy="90" r="6" fill="#ffffff" opacity="0.92" />
-        <circle cx="164" cy="96" r="5" fill="#e0f2fe" opacity="0.88" />
-        <defs>
-          <linearGradient id="snowDriftRight" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#bae6fd" stopOpacity="0.72" />
-          </linearGradient>
-        </defs>
+        <g transform="translate(122, 64)">
+          <ellipse cx="0" cy="0" rx="38" ry="13" fill="none" stroke="rgba(223,211,184,0.5)" strokeWidth="1.3" transform="rotate(-22)" />
+          <ellipse cx="0" cy="0" rx="38" ry="13" fill="none" stroke="rgba(250,204,21,0.5)" strokeWidth="1.3" transform="rotate(22)" />
+          <line x1="0" y1="-30" x2="0" y2="30" stroke="#dfd3b8" strokeWidth="1.4" opacity="0.7" />
+          <line x1="-30" y1="0" x2="30" y2="0" stroke="#dfd3b8" strokeWidth="1.4" opacity="0.7" />
+          <circle cx="0" cy="-30" r="2.8" fill="#fef08a" className="newyear-twinkle" />
+          <circle cx="30" cy="0" r="2.8" fill="#dfd3b8" className="newyear-twinkle" />
+          <circle cx="-30" cy="0" r="2.8" fill="#c084fc" className="newyear-twinkle" />
+          <circle cx="0" cy="30" r="2.8" fill="#f8fafc" className="newyear-twinkle" />
+          {/* 3D Extruded Back Layer */}
+          <circle cx="3" cy="3" r="18" fill="#92400e" />
+          <circle cx="0" cy="0" r="18" fill="#140b24" stroke="#fef08a" strokeWidth="2.4" />
+          <text
+            x="0"
+            y="4.5"
+            textAnchor="middle"
+            fill="#fef08a"
+            fontSize="10.5"
+            fontWeight="900"
+            fontFamily="monospace"
+          >
+            2027
+          </text>
+        </g>
       </svg>
     </div>
   );

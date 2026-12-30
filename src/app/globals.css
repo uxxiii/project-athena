@@ -133,18 +133,39 @@ body::before {
 /* ─── Luxury Animations ────────────────────────────────────────────── */
 
 @keyframes pulse-gold {
-  0%, 100% { opacity: 0.35; transform: scale(1); }
-  50% { opacity: 0.75; transform: scale(1.03); }
+
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.03);
+  }
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 .animate-pulse-gold {
@@ -173,33 +194,29 @@ body::before {
 
 /* Glass & Velvet Cards */
 .glass-card {
-  background: linear-gradient(
-    145deg,
-    rgba(31, 18, 56, 0.65) 0%,
-    rgba(20, 11, 36, 0.45) 100%
-  );
+  background: linear-gradient(145deg,
+      rgba(31, 18, 56, 0.65) 0%,
+      rgba(20, 11, 36, 0.45) 100%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(223, 211, 184, 0.16);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5),
-              inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
   border-color: rgba(223, 211, 184, 0.45);
   box-shadow: 0 20px 40px -15px rgba(223, 211, 184, 0.14),
-              inset 0 1px 0 0 rgba(223, 211, 184, 0.2);
+    inset 0 1px 0 0 rgba(223, 211, 184, 0.2);
   transform: translateY(-2px);
 }
 
 /* Velvet luxury card */
 .velvet-card {
-  background: radial-gradient(
-    circle at top left,
-    rgba(52, 30, 87, 0.5) 0%,
-    rgba(20, 11, 36, 0.8) 100%
-  );
+  background: radial-gradient(circle at top left,
+      rgba(52, 30, 87, 0.5) 0%,
+      rgba(20, 11, 36, 0.8) 100%);
   border: 1px solid rgba(223, 211, 184, 0.24);
   box-shadow: 0 15px 35px rgba(11, 7, 20, 0.7);
 }
@@ -207,14 +224,12 @@ body::before {
 /* Elegant filigree line */
 .filigree-divider {
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(223, 211, 184, 0.14) 20%,
-    rgba(223, 211, 184, 0.55) 50%,
-    rgba(223, 211, 184, 0.14) 80%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(223, 211, 184, 0.14) 20%,
+      rgba(223, 211, 184, 0.55) 50%,
+      rgba(223, 211, 184, 0.14) 80%,
+      transparent 100%);
   position: relative;
 }
 
@@ -233,12 +248,10 @@ body::before {
 
 .section-divider {
   height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(223, 211, 184, 0.3),
-    transparent
-  );
+  background: linear-gradient(to right,
+      transparent,
+      rgba(223, 211, 184, 0.3),
+      transparent);
 }
 
 /* Beige badge glow */
@@ -363,12 +376,10 @@ body::before {
 
 /* Sawtooth Divider */
 .neo-sawtooth {
-  clip-path: polygon(
-    0% 100%, 4% 25%, 8% 45%, 12% 20%, 16% 35%, 20% 15%, 24% 30%, 28% 20%,
-    32% 40%, 36% 25%, 40% 35%, 44% 15%, 48% 30%, 52% 20%, 56% 40%, 60% 15%,
-    64% 30%, 68% 20%, 72% 35%, 76% 15%, 80% 30%, 84% 25%, 88% 40%, 92% 20%,
-    96% 30%, 100% 20%, 100% 100%
-  );
+  clip-path: polygon(0% 100%, 4% 25%, 8% 45%, 12% 20%, 16% 35%, 20% 15%, 24% 30%, 28% 20%,
+      32% 40%, 36% 25%, 40% 35%, 44% 15%, 48% 30%, 52% 20%, 56% 40%, 60% 15%,
+      64% 30%, 68% 20%, 72% 35%, 76% 15%, 80% 30%, 84% 25%, 88% 40%, 92% 20%,
+      96% 30%, 100% 20%, 100% 100%);
 }
 
 @keyframes shimmer {
@@ -377,7 +388,7 @@ body::before {
   }
 }
 
-/* ─── Winter Theme: Card Snowdrifts & Collected Corner Snowballs ─── */
+/* ─── New Year 2027 Theme: Champagne Foil Card Accents & Animations ─── */
 .snow-card,
 .neo-card,
 .neo-card-gold,
@@ -390,162 +401,171 @@ body::before {
 .neo-card-gold::before {
   content: "";
   position: absolute;
-  top: -3px;
-  right: -2px;
-  width: 112px;
-  height: 26px;
+  top: -1px;
+  right: -1px;
+  width: 64px;
+  height: 18px;
   pointer-events: none;
   z-index: 15;
-  background: radial-gradient(ellipse at 78% 15%, #ffffff 0%, #f0f9ff 58%, #bae6fd 100%);
-  border-radius: 60% 10% 55% 45% / 45% 20% 80% 55%;
-  box-shadow:
-    0 3px 10px rgba(186, 230, 253, 0.35),
-    inset 0 -3px 5px rgba(125, 211, 252, 0.45);
-  clip-path: polygon(
-    0% 10%,
-    14% 0%,
-    32% 18%,
-    52% 4%,
-    74% 12%,
-    100% 0%,
-    100% 100%,
-    84% 76%,
-    68% 92%,
-    48% 68%,
-    28% 82%,
-    10% 55%
-  );
-  opacity: 0.92;
+  background: linear-gradient(135deg, rgba(223, 211, 184, 0) 35%, rgba(250, 204, 21, 0.55) 75%, rgba(255, 255, 255, 0.85) 100%);
+  clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 72% 45%);
+  opacity: 0.85;
 }
 
 .snow-card::after,
 .neo-card::after,
 .neo-card-gold::after {
-  content: "";
+  content: "✦";
   position: absolute;
-  top: -7px;
-  left: 14px;
-  width: 64px;
-  height: 12px;
+  top: 6px;
+  right: 8px;
+  font-size: 11px;
+  line-height: 1;
+  color: #dfd3b8;
+  text-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
   pointer-events: none;
-  z-index: 15;
-  background:
-    radial-gradient(circle at 8px 6px, #ef4444 0 3.2px, transparent 3.4px),
-    radial-gradient(circle at 14px 8px, #dc2626 0 2.8px, transparent 3px),
-    radial-gradient(ellipse at 20px 6px, #16a34a 0 6px, transparent 6.5px),
-    linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-  border-radius: 9999px 9999px 60% 70%;
-  box-shadow:
-    0 2px 6px rgba(186, 230, 253, 0.35),
-    72px 2px 0 -2px rgba(240, 249, 255, 0.85),
-    84px 4px 0 -3px rgba(224, 242, 254, 0.75);
-  opacity: 0.94;
+  z-index: 16;
+  animation: newyear-twinkle 2.4s ease-in-out infinite;
 }
 
-/* ─── Christmas Theme Animations & Festive Card Accents ─── */
-@keyframes christmas-twinkle {
-  0%, 100% {
+@keyframes newyear-twinkle {
+
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
     filter: brightness(1.15);
   }
+
   50% {
-    opacity: 0.42;
-    transform: scale(0.86);
-    filter: brightness(0.75);
+    opacity: 0.45;
+    transform: scale(0.85);
+    filter: brightness(0.8);
   }
 }
 
 @keyframes ornament-sway {
-  0%, 100% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(4deg);
-  }
-}
 
-@keyframes sleigh-glide {
-  0% {
-    transform: translateX(-260px) translateY(6px);
-  }
-  50% {
-    transform: translateX(50vw) translateY(-8px);
-  }
+  0%,
   100% {
-    transform: translateX(115vw) translateY(4px);
+    transform: rotate(-3.5deg);
+  }
+
+  50% {
+    transform: rotate(3.5deg);
   }
 }
 
-@keyframes candy-slide {
+@keyframes marquee-slide {
   0% {
     background-position: 0 0;
   }
+
   100% {
     background-position: 48px 0;
   }
 }
 
-.christmas-bulb {
-  animation: christmas-twinkle 1.8s ease-in-out infinite;
+@keyframes newyear-3d-spin {
+  0% {
+    transform: perspective(700px) rotateY(0deg) rotateX(6deg);
+  }
+
+  50% {
+    transform: perspective(700px) rotateY(180deg) rotateX(-6deg);
+  }
+
+  100% {
+    transform: perspective(700px) rotateY(360deg) rotateX(6deg);
+  }
 }
 
-.christmas-ornament-sway {
+@keyframes newyear-3d-float {
+
+  0%,
+  100% {
+    transform: perspective(800px) translateY(0px) rotateX(4deg) rotateY(-4deg);
+  }
+
+  50% {
+    transform: perspective(800px) translateY(-7px) rotateX(-4deg) rotateY(5deg);
+  }
+}
+
+.newyear-twinkle {
+  animation: newyear-twinkle 2s ease-in-out infinite;
+}
+
+.newyear-ornament-sway {
   animation: ornament-sway 4.4s ease-in-out infinite;
 }
 
-.christmas-ornament-sway-delay {
-  animation: ornament-sway 5.1s ease-in-out infinite reverse;
+.newyear-ornament-sway-delay {
+  animation: ornament-sway 5.2s ease-in-out infinite reverse;
 }
 
-.christmas-sleigh-glide {
-  animation: sleigh-glide 28s linear infinite;
+.newyear-3d-spin {
+  transform-style: preserve-3d;
+  animation: newyear-3d-spin 7s linear infinite;
 }
 
-.christmas-candy-strip {
-  height: 5px;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #dc2626 0px,
-    #dc2626 10px,
-    #f8fafc 10px,
-    #f8fafc 18px,
-    #16a34a 18px,
-    #16a34a 28px,
-    #dfd3b8 28px,
-    #dfd3b8 34px
-  );
+.newyear-3d-float {
+  transform-style: preserve-3d;
+  animation: newyear-3d-float 5.5s ease-in-out infinite;
+}
+
+.newyear-marquee-strip {
+  height: 4px;
+  background-image: repeating-linear-gradient(-45deg,
+      #dfd3b8 0px,
+      #dfd3b8 10px,
+      #341e57 10px,
+      #341e57 18px,
+      #facc15 18px,
+      #facc15 26px,
+      #140b24 26px,
+      #140b24 34px);
   background-size: 48px 48px;
-  animation: candy-slide 3.5s linear infinite;
+  animation: marquee-slide 3.2s linear infinite;
 }
 
 .snow-card:hover,
 .neo-card:hover,
 .neo-card-gold:hover {
+  transform: perspective(900px) translateY(-3px) rotateX(1.5deg) rotateY(-1deg);
   box-shadow:
     6px 6px 0px 0px #000000,
-    0 0 24px rgba(223, 211, 184, 0.2),
-    0 0 12px rgba(239, 68, 68, 0.16);
+    0 0 28px rgba(223, 211, 184, 0.28),
+    0 0 14px rgba(250, 204, 21, 0.18);
 }
 
-.christmas-garland-line {
+.text-3d-gold {
+  background: linear-gradient(180deg, #ffffff 0%, #fef08a 38%, #dfd3b8 70%, #b45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0px 3px 0px rgba(0, 0, 0, 0.85)) drop-shadow(0px 0px 18px rgba(250, 204, 21, 0.35));
+}
+
+.newyear-gold-line {
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(239, 68, 68, 0.7) 20%,
-    rgba(34, 197, 94, 0.75) 50%,
-    rgba(250, 204, 21, 0.75) 80%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(223, 211, 184, 0.5) 20%,
+      rgba(250, 204, 21, 0.85) 50%,
+      rgba(192, 132, 252, 0.6) 80%,
+      transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .christmas-bulb,
-  .christmas-ornament-sway,
-  .christmas-ornament-sway-delay,
-  .christmas-sleigh-glide,
-  .christmas-candy-strip,
+
+  .newyear-twinkle,
+  .newyear-ornament-sway,
+  .newyear-ornament-sway-delay,
+  .newyear-marquee-strip,
+  .snow-card::after,
+  .neo-card::after,
+  .neo-card-gold::after,
   .animate-pulse-gold,
   .animate-float {
     animation: none !important;

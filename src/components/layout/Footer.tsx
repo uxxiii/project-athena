@@ -26,7 +26,7 @@ function InstagramIcon({ size = 15, className = "" }: { size?: number; className
 export function Footer() {
   return (
     <footer className="border-t-2 border-white/10 bg-[#0b0714] text-cream relative overflow-hidden neo-grid-bg">
-      <div className="christmas-candy-strip w-full" />
+      <div className="newyear-marquee-strip w-full" />
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 relative z-10">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] xl:grid-cols-[1.3fr_0.9fr] items-start">
           
@@ -38,8 +38,8 @@ export function Footer() {
                   Collegiate Diplomacy For All
                 </div>
               </div>
-              <span className="px-3 py-1 bg-rose-600/90 text-white border-2 border-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
-                Merry Christmas • Happy Holidays
+              <span className="px-3 py-1 bg-[#1f1238] text-gold border-2 border-gold/60 font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
+                Cheers to 2027 • Happy New Year
               </span>
             </div>
 

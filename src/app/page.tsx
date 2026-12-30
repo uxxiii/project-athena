@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -129,7 +129,40 @@ const IMPACT_SLIDES = [
 export default function HomePage() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [nyCountdown, setNyCountdown] = useState<{
+    days: number;
+    hours: number;
+    minutes: number;
+    seconds: number;
+    isNewYear: boolean;
+  } | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const target = new Date("2027-01-01T00:00:00+05:30").getTime();
+    let firedSalvo = false;
+    const tick = () => {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        setNyCountdown({ days: 0, hours: 0, minutes: 0, seconds: 0, isNewYear: true });
+        if (!firedSalvo) {
+          firedSalvo = true;
+          window.dispatchEvent(new Event("athena:launch-fireworks"));
+        }
+        return;
+      }
+      setNyCountdown({
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((diff / 1000 / 60) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+        isNewYear: false,
+      });
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const togglePlay = () => {
     if (!videoRef.current) return;
@@ -149,9 +182,15 @@ export default function HomePage() {
           SECTION 1 — HERO (Athena WSDC 2027 + Project Athena Legacy)
          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="relative flex items-center justify-center pt-28 sm:pt-36 pb-20 sm:pb-28 border-b-2 border-white/10 bg-[#0b0714] overflow-hidden min-h-[90vh] neo-grid-bg">
-        {/* Subtle Architectural Corner Brackets */}
+        {/* Subtle Architectural Corner Brackets + 3D 2027 Watermark */}
         <div className="absolute top-0 left-0 w-32 sm:w-44 h-32 sm:h-44 border-l-2 border-t-2 border-white/15 pointer-events-none" />
         <div className="absolute top-0 right-0 w-32 sm:w-44 h-32 sm:h-44 border-r-2 border-t-2 border-white/15 pointer-events-none" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -bottom-8 right-6 font-heading text-[7rem] sm:text-[11rem] font-black leading-none text-3d-gold opacity-[0.07] tracking-tighter newyear-3d-float"
+        >
+          2027
+        </div>
 
         {/* Ambient background curves */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
@@ -194,8 +233,8 @@ export default function HomePage() {
                 <span className="px-3 py-1.5 bg-emerald-600/90 text-white border-2 border-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000]">
                   January 2027 · Registrations Open Soon
                 </span>
-                <span className="px-3 py-1.5 bg-rose-600/90 text-white border-2 border-black font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000] animate-pulse">
-                  Season&apos;s Greetings
+                <span className="px-3 py-1.5 bg-[#1f1238] text-gold border-2 border-gold/60 font-mono text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000] newyear-3d-float">
+                  ✦ New Year 2027
                 </span>
               </div>
 
@@ -216,6 +255,34 @@ export default function HomePage() {
               <p className="text-lg sm:text-xl text-cream/90 font-bold italic">
                 &ldquo;We debate, therefore we lead.&rdquo;
               </p>
+
+              {/* Live New Year 2027 Countdown (Auto-fires fireworks at midnight) */}
+              {nyCountdown && (
+                <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-3 bg-[#140b24]/95 border-2 border-gold/55 px-4 py-3 shadow-[5px_5px_0px_0px_#000]">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-gold font-black">
+                    {nyCountdown.isNewYear ? "✦ Happy New Year 2027!" : "✦ Countdown to 2027"}
+                  </span>
+                  {!nyCountdown.isNewYear && (
+                    <div className="flex items-center gap-1.5 font-mono text-xs sm:text-sm font-black text-cream tabular-nums">
+                      <span className="bg-[#0b0714] border border-gold/40 px-2.5 py-1 text-3d-gold">
+                        {String(nyCountdown.days).padStart(2, "0")}d
+                      </span>
+                      <span className="text-gold/60">:</span>
+                      <span className="bg-[#0b0714] border border-gold/40 px-2.5 py-1">
+                        {String(nyCountdown.hours).padStart(2, "0")}h
+                      </span>
+                      <span className="text-gold/60">:</span>
+                      <span className="bg-[#0b0714] border border-gold/40 px-2.5 py-1">
+                        {String(nyCountdown.minutes).padStart(2, "0")}m
+                      </span>
+                      <span className="text-gold/60">:</span>
+                      <span className="bg-[#0b0714] border border-gold/40 px-2.5 py-1 text-3d-gold">
+                        {String(nyCountdown.seconds).padStart(2, "0")}s
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Tactile Buttons */}
               <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
@@ -301,8 +368,8 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Crisp Candy-Cane Christmas Divider */}
-        <div className="absolute bottom-0 left-0 right-0 christmas-candy-strip pointer-events-none" />
+        {/* Crisp Champagne Gold New Year Marquee Divider */}
+        <div className="absolute bottom-0 left-0 right-0 newyear-marquee-strip pointer-events-none" />
       </section>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

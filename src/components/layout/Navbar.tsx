@@ -143,15 +143,20 @@ export function Navbar() {
           {/* Logo & Brand */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <div className="relative flex items-center justify-center">
-              {/* Festive Santa Hat on Logo */}
+              {/* 3D Metallic Gold New Year Starlight Crest on Logo */}
               <svg
-                viewBox="0 0 32 24"
-                className="w-7 h-5 absolute -top-3.5 -left-2 -rotate-12 z-10 pointer-events-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]"
+                viewBox="0 0 32 32"
+                className="w-5 h-5 absolute -top-2.5 -right-2.5 z-10 pointer-events-none newyear-3d-spin drop-shadow-[0_0_8px_rgba(250,204,21,0.85)]"
                 aria-hidden="true"
               >
-                <path d="M4,18 L14,2 L26,18 Z" fill="#dc2626" />
-                <rect x="2" y="16" width="26" height="5" rx="2.5" fill="#ffffff" />
-                <circle cx="14" cy="3" r="3" fill="#ffffff" />
+                <defs>
+                  <linearGradient id="navStar3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#fef08a" />
+                    <stop offset="50%" stopColor="#dfd3b8" />
+                    <stop offset="100%" stopColor="#b45309" />
+                  </linearGradient>
+                </defs>
+                <polygon points="16,2 19.5,12.5 30,16 19.5,19.5 16,30 12.5,19.5 2,16 12.5,12.5" fill="url(#navStar3d)" />
               </svg>
               <Image
                 src="/logo.png"
@@ -363,7 +368,7 @@ export function Navbar() {
             </button>
           </div>
         </nav>
-        <div className="christmas-garland-line w-full" />
+        <div className="newyear-gold-line w-full" />
 
         {/* Grouped Mobile Drawer */}
         {mobileOpen && (
